@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Source-level RSA using a searchlight on surface data &#8212; mne-rsa 1.1.dev documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=6858f173"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'auto_examples/source_level/plot_surface';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://mne.tools/mne-rsa/auto_examples/source_level/plot_surface.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Source-level RSA using a searchlight on volumetric data" href="plot_volume.html" />
+    <link rel="prev" title="Source-level RSA using ROI’s" href="plot_rsa_roi.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.dev" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">mne-rsa 1.1.dev documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api.html">
+    API Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="External Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/mne-tools/mne-rsa" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api.html">
+    API Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="External Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/mne-tools/mne-rsa" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../core/index.html">Core RSA functionality</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../core/plot_construct_model_rdm.html">Construct a model RDM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../core/plot_cross_validation.html">Using cross-validation when computing RDMs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../core/plot_rsa_between_rdms.html">Compute RSA between RDMs</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sensor_level/index.html">Sensor-Level RSA</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../sensor_level/plot_sensor_level.html">Sensor-level RSA using a searchlight</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sensor_level/plot_sensor_rdms.html">Plot sensor-level RDMs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sensor_level/plot_whitening.html">Sensor-level RSA using mixed sensor types</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Source-Level RSA</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="plot_nifti.html">Source-level RSA using a searchlight on fMRI data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_rsa_roi.html">Source-level RSA using ROI’s</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Source-level RSA using a searchlight on surface data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_volume.html">Source-level RSA using a searchlight on volumetric data</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorials/index.html">Tutorials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/01_sensor_level_tutorial.html">Tutorial part 1: RSA on sensor-level MEG data</a></li>
+
+
+
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/02_source_level_tutorial.html">Tutorial part 2: RSA on source-level MEG data</a></li>
+
+
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/03_statistics_tutorial.html">Tutorial part 3: statistical analysis of group-level RSA results</a></li>
+
+
+
+
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#sphx-glr-download-auto-examples-source-level-plot-surface-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="source-level-rsa-using-a-searchlight-on-surface-data">
+<span id="sphx-glr-auto-examples-source-level-plot-surface-py"></span><h1>Source-level RSA using a searchlight on surface data<a class="headerlink" href="#source-level-rsa-using-a-searchlight-on-surface-data" title="Link to this heading">#</a></h1>
+<p>This example demonstrates how to perform representational similarity analysis (RSA) on
+source localized MEG data, using a searchlight approach.</p>
+<p>In the searchlight approach, representational similarity is computed between the model
+and searchlight “patches”. A patch is defined by a seed vertex on the cortex and all
+vertices within a given radius. By default, patches are created using each vertex as a
+seed point, so you can think of it as a “searchlight” that scans along the cortex.</p>
+<p>The radius of a searchlight can be defined in space, in time, or both. In this example,
+our searchlight will have a spatial radius of 2 cm. and a temporal radius of 20 ms.</p>
+<p>The dataset will be the MNE-sample dataset: a collection of 288 epochs in which the
+participant was presented with an auditory beep or visual stimulus to either the left or
+right ear or visual field.</p>
+<div class="line-block">
+<div class="line">Authors:</div>
+<div class="line">Marijn van Vliet &lt;<a class="reference external" href="mailto:marijn&#46;vanvliet&#37;&#52;&#48;aalto&#46;fi">marijn<span>&#46;</span>vanvliet<span>&#64;</span>aalto<span>&#46;</span>fi</a>&gt;</div>
+</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># sphinx_gallery_thumbnail_number=2</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">mne</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">mne_rsa</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># Import required packages</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">pyplot</span> <span class="k">as</span> <span class="n">plt</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-mne sphx-glr-backref-type-py-function reference external" href="https://mne.tools/stable/generated/mne.set_log_level.html#mne.set_log_level" title="mne.set_log_level"><span class="n">mne</span><span class="o">.</span><span class="n">set_log_level</span></a><span class="p">(</span><span class="kc">False</span><span class="p">)</span>  <span class="c1"># Be less verbose</span><span class="w">
+</span><a class="sphx-glr-backref-module-mne-viz sphx-glr-backref-type-py-function reference external" href="https://mne.tools/stable/generated/mne.viz.set_3d_backend.html#mne.viz.set_3d_backend" title="mne.viz.set_3d_backend"><span class="n">mne</span><span class="o">.</span><span class="n">viz</span><span class="o">.</span><span class="n">set_3d_backend</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">pyvista</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>'pyvistaqt'
+</pre></div>
+</div>
+<p>We’ll be using the data from the MNE-sample set. To speed up computations in this
+example, we’re going to use one of the sparse source spaces from the testing set.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-pathlib sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.PosixPath" title="pathlib.PosixPath"><span class="n">sample_root</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-mne-datasets-sample sphx-glr-backref-type-py-function reference external" href="https://mne.tools/stable/generated/mne.datasets.sample.data_path.html#mne.datasets.sample.data_path" title="mne.datasets.sample.data_path"><span class="n">mne</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">sample</span><span class="o">.</span><span class="n">data_path</span></a><span class="p">(</span><span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-pathlib sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.PosixPath" title="pathlib.PosixPath"><span class="n">testing_root</span></a> <span class="o">=</span> <span class="n">mne</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">data_path</span><span class="p">(</span><span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-pathlib sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.PosixPath" title="pathlib.PosixPath"><span class="n">sample_path</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pathlib sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.PosixPath" title="pathlib.PosixPath"><span class="n">sample_root</span></a> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">MEG</span><span class="s2">&quot;</span> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">sample</span><span class="s2">&quot;</span><span class="w">
+</span><a class="sphx-glr-backref-module-pathlib sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.PosixPath" title="pathlib.PosixPath"><span class="n">testing_path</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pathlib sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.PosixPath" title="pathlib.PosixPath"><span class="n">testing_root</span></a> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">MEG</span><span class="s2">&quot;</span> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">sample</span><span class="s2">&quot;</span><span class="w">
+</span><a class="sphx-glr-backref-module-pathlib sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.PosixPath" title="pathlib.PosixPath"><span class="n">subjects_dir</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-pathlib sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.PosixPath" title="pathlib.PosixPath"><span class="n">sample_root</span></a> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">subjects</span><span class="s2">&quot;</span><span class="w">
+</span></pre></div></div>
+<p>Creating epochs from the continuous (raw) data. We downsample to 100 Hz to speed up
+the RSA computations later on.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-mne-io sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://mne.tools/stable/generated/mne.io.Raw.html#mne.io.Raw" title="mne.io.Raw"><span class="n">raw</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-mne-io sphx-glr-backref-type-py-function reference external" href="https://mne.tools/stable/generated/mne.io.read_raw_fif.html#mne.io.read_raw_fif" title="mne.io.read_raw_fif"><span class="n">mne</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">read_raw_fif</span></a><span class="p">(</span><a class="sphx-glr-backref-module-pathlib sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.PosixPath" title="pathlib.PosixPath"><span class="n">sample_path</span></a> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">sample_audvis_filt-0-40_raw.fif</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">events</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-mne sphx-glr-backref-type-py-function reference external" href="https://mne.tools/stable/generated/mne.read_events.html#mne.read_events" title="mne.read_events"><span class="n">mne</span><span class="o">.</span><span class="n">read_events</span></a><span class="p">(</span><a class="sphx-glr-backref-module-pathlib sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.PosixPath" title="pathlib.PosixPath"><span class="n">sample_path</span></a> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">sample_audvis_filt-0-40_raw-eve.fif</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">event_id</span></a> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">audio/left</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">audio/right</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">visual/left</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">visual/right</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mi">4</span><span class="p">}</span><span class="w">
+</span><a class="sphx-glr-backref-module-mne sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://mne.tools/stable/generated/mne.EpochsArray.html#mne.EpochsArray" title="mne.EpochsArray"><span class="n">epochs</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-mne sphx-glr-backref-type-py-class reference external" href="https://mne.tools/stable/generated/mne.Epochs.html#mne.Epochs" title="mne.Epochs"><span class="n">mne</span><span class="o">.</span><span class="n">Epochs</span></a><span class="p">(</span><a class="sphx-glr-backref-module-mne-io sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://mne.tools/stable/generated/mne.io.Raw.html#mne.io.Raw" title="mne.io.Raw"><span class="n">raw</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">events</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">event_id</span></a><span class="p">,</span> <span class="n">preload</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-mne sphx-glr-backref-type-py-method reference external" href="https://mne.tools/stable/generated/mne.EpochsArray.html#mne.EpochsArray.resample" title="mne.EpochsArray.resample"><span class="n">epochs</span><span class="o">.</span><span class="n">resample</span></a><span class="p">(</span><span class="mi">100</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="output_subarea output_html rendered_html output_result">
+<script type="text/javascript">
+    // must be `var` (not `const`) because this can get embedded multiple times on a page
+var toggleVisibility = (className) => {
+
+    const elements = document.querySelectorAll(`.${className}`);
+
+    elements.forEach(element => {
+        if (element.classList.contains("mne-repr-section-header")) {
+            return  // Don't collapse the section header row
+        }
+        element.classList.toggle("mne-repr-collapsed");
+    });
+
+    // trigger caret to rotate
+    var sel = `.mne-repr-section-header.${className} > th.mne-repr-section-toggle > button`;
+    const button = document.querySelector(sel);
+    button.classList.toggle("collapsed");
+
+    // adjust tooltip
+    sel = `tr.mne-repr-section-header.${className}`;
+    const secHeadRow = document.querySelector(sel);
+    secHeadRow.classList.toggle("collapsed");
+    secHeadRow.title = secHeadRow.title === "Hide section" ? "Show section" : "Hide section";
+}
+</script>
+
+<style type="text/css">
+    /*
+Styles in this section apply both to the sphinx-built website docs and to notebooks
+rendered in an IDE or in Jupyter. In our web docs, styles here are complemented by
+doc/_static/styles.css and other CSS files (e.g. from the sphinx theme, sphinx-gallery,
+or bootstrap). In IDEs/Jupyter, those style files are unavailable, so only the rules in
+this file apply (plus whatever default styling the IDE applies).
+*/
+.mne-repr-table {
+    display: inline;  /* prevent using full container width */
+}
+.mne-repr-table tr.mne-repr-section-header > th {
+    padding-top: 1rem;
+    text-align: left;
+    vertical-align: middle;
+}
+.mne-repr-section-toggle > button {
+    all: unset;
+    display: block;
+    height: 1rem;
+    width: 1rem;
+}
+.mne-repr-section-toggle > button > svg {
+    height: 60%;
+}
+
+/* transition (rotation) effects on the collapser button */
+.mne-repr-section-toggle > button.collapsed > svg {
+    transition: 0.1s ease-out;
+    transform: rotate(-90deg);
+}
+.mne-repr-section-toggle > button:not(.collapsed) > svg {
+    transition: 0.1s ease-out;
+    transform: rotate(0deg);
+}
+
+/* hide collapsed table rows */
+.mne-repr-collapsed {
+    display: none;
+}
+
+
+@layer {
+    /*
+    Selectors in a `@layer` will always be lower-precedence than selectors outside the
+    layer. So even though e.g. `div.output_html` is present in the sphinx-rendered
+    website docs, the styles here won't take effect there as long as some other rule
+    somewhere in the page's CSS targets the same element.
+
+    In IDEs or Jupyter notebooks, though, the CSS files from the sphinx theme,
+    sphinx-gallery, and bootstrap are unavailable, so these styles will apply.
+
+    Notes:
+
+    - the selector `.accordion-body` is for MNE Reports
+    - the selector `.output_html` is for VSCode's notebook interface
+    - the selector `.jp-RenderedHTML` is for Jupyter notebook
+    - variables starting with `--theme-` are VSCode-specific.
+    - variables starting with `--jp-` are Jupyter styles, *some of which* are also
+      available in VSCode. Here we try the `--theme-` variable first, then fall back to
+      the `--jp-` ones.
+    */
+    .mne-repr-table {
+        --mne-toggle-color: var(--theme-foreground, var(--jp-ui-font-color1));
+        --mne-button-bg-color: var(--theme-button-background, var(--jp-info-color0, var(--jp-content-link-color)));
+        --mne-button-fg-color: var(--theme-button-foreground, var(--jp-ui-inverse-font-color0, var(--jp-editor-background)));
+        --mne-button-hover-bg-color: var(--theme-button-hover-background, var(--jp-info-color1));
+        --mne-button-radius: var(--jp-border-radius, 0.25rem);
+    }
+    /* chevron position/alignment; in VSCode it looks ok without adjusting */
+    .accordion-body .mne-repr-section-toggle > button,
+    .jp-RenderedHTML .mne-repr-section-toggle > button {
+        padding: 0 0 45% 25% !important;
+    }
+    /* chevron color; MNE Report doesn't have light/dark mode */
+    div.output_html .mne-repr-section-toggle > button > svg > path,
+    .jp-RenderedHTML .mne-repr-section-toggle > button > svg > path {
+        fill: var(--mne-toggle-color);
+    }
+    .accordion-body .mne-ch-names-btn,
+    div.output_html .mne-ch-names-btn,
+    .jp-RenderedHTML .mne-ch-names-btn {
+        -webkit-border-radius: var(--mne-button-radius);
+        -moz-border-radius: var(--mne-button-radius);
+        border-radius: var(--mne-button-radius);
+        border: none;
+        background-image: none;
+        background-color: var(--mne-button-bg-color);
+        color: var(--mne-button-fg-color);
+        font-size: inherit;
+        min-width: 1.5rem;
+        padding: 0.25rem;
+        text-align: center;
+        text-decoration: none;
+    }
+    .accordion-body .mne-ch-names-btn:hover,
+    div.output_html .mne.ch-names-btn:hover,
+    .jp-RenderedHTML .mne-ch-names-btn:hover {
+        background-color: var(--mne-button-hover-bg-color);
+        text-decoration: underline;
+    }
+    .accordion-body .mne-ch-names-btn:focus-visible,
+    div.output_html .mne-ch-names-btn:focus-visible,
+    .jp-RenderedHTML .mne-ch-names-btn:focus-visible {
+        outline: 0.1875rem solid var(--mne-button-bg-color) !important;
+        outline-offset: 0.1875rem !important;
+    }
+}
+</style>
+
+
+
+<table class="table mne-repr-table">
+
+
+
+
+
+
+
+
+<tr class="mne-repr-section-header general-05d32541-65cc-4fdc-827f-011eb9c723f2"
+     title="Hide section"
+    onclick="toggleVisibility('general-05d32541-65cc-4fdc-827f-011eb9c723f2')">
+    <th class="mne-repr-section-toggle">
+        <button >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></svg>
+        </button>
+    </th>
+    <th colspan="2">
+        <strong>General</strong>
+    </th>
+</tr>
+
+
+<tr class="repr-element general-05d32541-65cc-4fdc-827f-011eb9c723f2 ">
+    <td class="mne-repr-section-toggle"></td>
+    <td>MNE object type</td>
+    <td>Epochs</td>
+</tr>
+<tr class="repr-element general-05d32541-65cc-4fdc-827f-011eb9c723f2 ">
+    <td class="mne-repr-section-toggle"></td>
+    <td>Measurement date</td>
+
+    <td>2002-12-03 at 19:01:10 UTC</td>
+
+</tr>
+<tr class="repr-element general-05d32541-65cc-4fdc-827f-011eb9c723f2 ">
+    <td class="mne-repr-section-toggle"></td>
+    <td>Participant</td>
+
+    <td>Unknown</td>
+
+</tr>
+<tr class="repr-element general-05d32541-65cc-4fdc-827f-011eb9c723f2 ">
+    <td class="mne-repr-section-toggle"></td>
+    <td>Experimenter</td>
+
+    <td>Unknown</td>
+
+</tr>
+
+
+
+
+
+
+
+
+<tr class="mne-repr-section-header acquisition-55f6ed1f-1721-4f5c-af05-587324e3b928"
+     title="Hide section"
+    onclick="toggleVisibility('acquisition-55f6ed1f-1721-4f5c-af05-587324e3b928')">
+    <th class="mne-repr-section-toggle">
+        <button >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></svg>
+        </button>
+    </th>
+    <th colspan="2">
+        <strong>Acquisition</strong>
+    </th>
+</tr>
+
+
+
+
+
+<tr class="repr-element acquisition-55f6ed1f-1721-4f5c-af05-587324e3b928 ">
+    <td class="mne-repr-section-toggle"></td>
+    <td>Total number of events</td>
+    <td>288</td>
+</tr>
+
+
+<tr class="repr-element acquisition-55f6ed1f-1721-4f5c-af05-587324e3b928 ">
+    <td class="mne-repr-section-toggle"></td>
+    <td>Events counts</td>
+
+    <td>
+
+        audio/left: 72
+        <br />
+
+        audio/right: 73
+        <br />
+
+        visual/left: 73
+        <br />
+
+        visual/right: 70
+
+
+    </td>
+
+</tr>
+
+
+<tr class="repr-element acquisition-55f6ed1f-1721-4f5c-af05-587324e3b928 ">
+    <td class="mne-repr-section-toggle"></td>
+    <td>Time range</td>
+    <td>-0.200 – 0.500 s</td>
+</tr>
+
+
+<tr class="repr-element acquisition-55f6ed1f-1721-4f5c-af05-587324e3b928 ">
+    <td class="mne-repr-section-toggle"></td>
+    <td>Baseline</td>
+    <td>-0.200 – 0.000 s</td>
+</tr>
+
+
+<tr class="repr-element acquisition-55f6ed1f-1721-4f5c-af05-587324e3b928 ">
+    <td class="mne-repr-section-toggle"></td>
+    <td>Sampling frequency</td>
+    <td>100.00 Hz</td>
+</tr>
+
+
+<tr class="repr-element acquisition-55f6ed1f-1721-4f5c-af05-587324e3b928 ">
+    <td class="mne-repr-section-toggle"></td>
+    <td>Time points</td>
+    <td>71</td>
+</tr>
+
+
+<tr class="repr-element acquisition-55f6ed1f-1721-4f5c-af05-587324e3b928 ">
+    <td class="mne-repr-section-toggle"></td>
+    <td>Metadata</td>
+    <td>No metadata set</td>
+</tr>
+
+
+
+
+
+
+
+
+
+<tr class="mne-repr-section-header channels-a3c68bc3-1788-4ba7-8edb-f6f0066e3643"
+     title="Hide section"
+    onclick="toggleVisibility('channels-a3c68bc3-1788-4ba7-8edb-f6f0066e3643')">
+    <th class="mne-repr-section-toggle">
+        <button >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></svg>
+        </button>
+    </th>
+    <th colspan="2">
+        <strong>Channels</strong>
+    </th>
+</tr>
+
+
+
+<tr class="repr-element channels-a3c68bc3-1788-4ba7-8edb-f6f0066e3643 ">
+    <td class="mne-repr-section-toggle"></td>
+    <td>Magnetometers</td>
+    <td>
+        <button class="mne-ch-names-btn sd-sphinx-override sd-btn sd-btn-info sd-text-wrap sd-shadow-sm" onclick="alert('Good Magnetometers:\n\nMEG&nbsp;0111, MEG&nbsp;0121, MEG&nbsp;0131, MEG&nbsp;0141, MEG&nbsp;0211, MEG&nbsp;0221, MEG&nbsp;0231, MEG&nbsp;0241, MEG&nbsp;0311, MEG&nbsp;0321, MEG&nbsp;0331, MEG&nbsp;0341, MEG&nbsp;0411, MEG&nbsp;0421, MEG&nbsp;0431, MEG&nbsp;0441, MEG&nbsp;0511, MEG&nbsp;0521, MEG&nbsp;0531, MEG&nbsp;0541, MEG&nbsp;0611, MEG&nbsp;0621, MEG&nbsp;0631, MEG&nbsp;0641, MEG&nbsp;0711, MEG&nbsp;0721, MEG&nbsp;0731, MEG&nbsp;0741, MEG&nbsp;0811, MEG&nbsp;0821, MEG&nbsp;0911, MEG&nbsp;0921, MEG&nbsp;0931, MEG&nbsp;0941, MEG&nbsp;1011, MEG&nbsp;1021, MEG&nbsp;1031, MEG&nbsp;1041, MEG&nbsp;1111, MEG&nbsp;1121, MEG&nbsp;1131, MEG&nbsp;1141, MEG&nbsp;1211, MEG&nbsp;1221, MEG&nbsp;1231, MEG&nbsp;1241, MEG&nbsp;1311, MEG&nbsp;1321, MEG&nbsp;1331, MEG&nbsp;1341, MEG&nbsp;1411, MEG&nbsp;1421, MEG&nbsp;1431, MEG&nbsp;1441, MEG&nbsp;1511, MEG&nbsp;1521, MEG&nbsp;1531, MEG&nbsp;1541, MEG&nbsp;1611, MEG&nbsp;1621, MEG&nbsp;1631, MEG&nbsp;1641, MEG&nbsp;1711, MEG&nbsp;1721, MEG&nbsp;1731, MEG&nbsp;1741, MEG&nbsp;1811, MEG&nbsp;1821, MEG&nbsp;1831, MEG&nbsp;1841, MEG&nbsp;1911, MEG&nbsp;1921, MEG&nbsp;1931, MEG&nbsp;1941, MEG&nbsp;2011, MEG&nbsp;2021, MEG&nbsp;2031, MEG&nbsp;2041, MEG&nbsp;2111, MEG&nbsp;2121, MEG&nbsp;2131, MEG&nbsp;2141, MEG&nbsp;2211, MEG&nbsp;2221, MEG&nbsp;2231, MEG&nbsp;2241, MEG&nbsp;2311, MEG&nbsp;2321, MEG&nbsp;2331, MEG&nbsp;2341, MEG&nbsp;2411, MEG&nbsp;2421, MEG&nbsp;2431, MEG&nbsp;2441, MEG&nbsp;2511, MEG&nbsp;2521, MEG&nbsp;2531, MEG&nbsp;2541, MEG&nbsp;2611, MEG&nbsp;2621, MEG&nbsp;2631, MEG&nbsp;2641')" title="(Click to open in popup)&#13;&#13;MEG&nbsp;0111, MEG&nbsp;0121, MEG&nbsp;0131, MEG&nbsp;0141, MEG&nbsp;0211, MEG&nbsp;0221, MEG&nbsp;0231, MEG&nbsp;0241, MEG&nbsp;0311, MEG&nbsp;0321, MEG&nbsp;0331, MEG&nbsp;0341, MEG&nbsp;0411, MEG&nbsp;0421, MEG&nbsp;0431, MEG&nbsp;0441, MEG&nbsp;0511, MEG&nbsp;0521, MEG&nbsp;0531, MEG&nbsp;0541, MEG&nbsp;0611, MEG&nbsp;0621, MEG&nbsp;0631, MEG&nbsp;0641, MEG&nbsp;0711, MEG&nbsp;0721, MEG&nbsp;0731, MEG&nbsp;0741, MEG&nbsp;0811, MEG&nbsp;0821, MEG&nbsp;0911, MEG&nbsp;0921, MEG&nbsp;0931, MEG&nbsp;0941, MEG&nbsp;1011, MEG&nbsp;1021, MEG&nbsp;1031, MEG&nbsp;1041, MEG&nbsp;1111, MEG&nbsp;1121, MEG&nbsp;1131, MEG&nbsp;1141, MEG&nbsp;1211, MEG&nbsp;1221, MEG&nbsp;1231, MEG&nbsp;1241, MEG&nbsp;1311, MEG&nbsp;1321, MEG&nbsp;1331, MEG&nbsp;1341, MEG&nbsp;1411, MEG&nbsp;1421, MEG&nbsp;1431, MEG&nbsp;1441, MEG&nbsp;1511, MEG&nbsp;1521, MEG&nbsp;1531, MEG&nbsp;1541, MEG&nbsp;1611, MEG&nbsp;1621, MEG&nbsp;1631, MEG&nbsp;1641, MEG&nbsp;1711, MEG&nbsp;1721, MEG&nbsp;1731, MEG&nbsp;1741, MEG&nbsp;1811, MEG&nbsp;1821, MEG&nbsp;1831, MEG&nbsp;1841, MEG&nbsp;1911, MEG&nbsp;1921, MEG&nbsp;1931, MEG&nbsp;1941, MEG&nbsp;2011, MEG&nbsp;2021, MEG&nbsp;2031, MEG&nbsp;2041, MEG&nbsp;2111, MEG&nbsp;2121, MEG&nbsp;2131, MEG&nbsp;2141, MEG&nbsp;2211, MEG&nbsp;2221, MEG&nbsp;2231, MEG&nbsp;2241, MEG&nbsp;2311, MEG&nbsp;2321, MEG&nbsp;2331, MEG&nbsp;2341, MEG&nbsp;2411, MEG&nbsp;2421, MEG&nbsp;2431, MEG&nbsp;2441, MEG&nbsp;2511, MEG&nbsp;2521, MEG&nbsp;2531, MEG&nbsp;2541, MEG&nbsp;2611, MEG&nbsp;2621, MEG&nbsp;2631, MEG&nbsp;2641">
+            102
+        </button>
+
+
+    </td>
+</tr>
+
+
+<tr class="repr-element channels-a3c68bc3-1788-4ba7-8edb-f6f0066e3643 ">
+    <td class="mne-repr-section-toggle"></td>
+    <td>Gradiometers</td>
+    <td>
+        <button class="mne-ch-names-btn sd-sphinx-override sd-btn sd-btn-info sd-text-wrap sd-shadow-sm" onclick="alert('Good Gradiometers:\n\nMEG&nbsp;0113, MEG&nbsp;0112, MEG&nbsp;0122, MEG&nbsp;0123, MEG&nbsp;0132, MEG&nbsp;0133, MEG&nbsp;0143, MEG&nbsp;0142, MEG&nbsp;0213, MEG&nbsp;0212, MEG&nbsp;0222, MEG&nbsp;0223, MEG&nbsp;0232, MEG&nbsp;0233, MEG&nbsp;0243, MEG&nbsp;0242, MEG&nbsp;0313, MEG&nbsp;0312, MEG&nbsp;0322, MEG&nbsp;0323, MEG&nbsp;0333, MEG&nbsp;0332, MEG&nbsp;0343, MEG&nbsp;0342, MEG&nbsp;0413, MEG&nbsp;0412, MEG&nbsp;0422, MEG&nbsp;0423, MEG&nbsp;0432, MEG&nbsp;0433, MEG&nbsp;0443, MEG&nbsp;0442, MEG&nbsp;0513, MEG&nbsp;0512, MEG&nbsp;0523, MEG&nbsp;0522, MEG&nbsp;0532, MEG&nbsp;0533, MEG&nbsp;0542, MEG&nbsp;0543, MEG&nbsp;0613, MEG&nbsp;0612, MEG&nbsp;0622, MEG&nbsp;0623, MEG&nbsp;0633, MEG&nbsp;0632, MEG&nbsp;0642, MEG&nbsp;0643, MEG&nbsp;0713, MEG&nbsp;0712, MEG&nbsp;0723, MEG&nbsp;0722, MEG&nbsp;0733, MEG&nbsp;0732, MEG&nbsp;0743, MEG&nbsp;0742, MEG&nbsp;0813, MEG&nbsp;0812, MEG&nbsp;0822, MEG&nbsp;0823, MEG&nbsp;0913, MEG&nbsp;0912, MEG&nbsp;0923, MEG&nbsp;0922, MEG&nbsp;0932, MEG&nbsp;0933, MEG&nbsp;0942, MEG&nbsp;0943, MEG&nbsp;1013, MEG&nbsp;1012, MEG&nbsp;1023, MEG&nbsp;1022, MEG&nbsp;1032, MEG&nbsp;1033, MEG&nbsp;1043, MEG&nbsp;1042, MEG&nbsp;1112, MEG&nbsp;1113, MEG&nbsp;1123, MEG&nbsp;1122, MEG&nbsp;1133, MEG&nbsp;1132, MEG&nbsp;1142, MEG&nbsp;1143, MEG&nbsp;1213, MEG&nbsp;1212, MEG&nbsp;1223, MEG&nbsp;1222, MEG&nbsp;1232, MEG&nbsp;1233, MEG&nbsp;1243, MEG&nbsp;1242, MEG&nbsp;1312, MEG&nbsp;1313, MEG&nbsp;1323, MEG&nbsp;1322, MEG&nbsp;1333, MEG&nbsp;1332, MEG&nbsp;1342, MEG&nbsp;1343, MEG&nbsp;1412, MEG&nbsp;1413, MEG&nbsp;1423, MEG&nbsp;1422, MEG&nbsp;1433, MEG&nbsp;1432, MEG&nbsp;1442, MEG&nbsp;1443, MEG&nbsp;1512, MEG&nbsp;1513, MEG&nbsp;1522, MEG&nbsp;1523, MEG&nbsp;1533, MEG&nbsp;1532, MEG&nbsp;1543, MEG&nbsp;1542, MEG&nbsp;1613, MEG&nbsp;1612, MEG&nbsp;1622, MEG&nbsp;1623, MEG&nbsp;1632, MEG&nbsp;1633, MEG&nbsp;1643, MEG&nbsp;1642, MEG&nbsp;1713, MEG&nbsp;1712, MEG&nbsp;1722, MEG&nbsp;1723, MEG&nbsp;1732, MEG&nbsp;1733, MEG&nbsp;1743, MEG&nbsp;1742, MEG&nbsp;1813, MEG&nbsp;1812, MEG&nbsp;1822, MEG&nbsp;1823, MEG&nbsp;1832, MEG&nbsp;1833, MEG&nbsp;1843, MEG&nbsp;1842, MEG&nbsp;1912, MEG&nbsp;1913, MEG&nbsp;1923, MEG&nbsp;1922, MEG&nbsp;1932, MEG&nbsp;1933, MEG&nbsp;1943, MEG&nbsp;1942, MEG&nbsp;2013, MEG&nbsp;2012, MEG&nbsp;2023, MEG&nbsp;2022, MEG&nbsp;2032, MEG&nbsp;2033, MEG&nbsp;2042, MEG&nbsp;2043, MEG&nbsp;2113, MEG&nbsp;2112, MEG&nbsp;2122, MEG&nbsp;2123, MEG&nbsp;2133, MEG&nbsp;2132, MEG&nbsp;2143, MEG&nbsp;2142, MEG&nbsp;2212, MEG&nbsp;2213, MEG&nbsp;2223, MEG&nbsp;2222, MEG&nbsp;2233, MEG&nbsp;2232, MEG&nbsp;2242, MEG&nbsp;2243, MEG&nbsp;2312, MEG&nbsp;2313, MEG&nbsp;2323, MEG&nbsp;2322, MEG&nbsp;2332, MEG&nbsp;2333, MEG&nbsp;2343, MEG&nbsp;2342, MEG&nbsp;2412, MEG&nbsp;2413, MEG&nbsp;2423, MEG&nbsp;2422, MEG&nbsp;2433, MEG&nbsp;2432, MEG&nbsp;2442, MEG&nbsp;2512, MEG&nbsp;2513, MEG&nbsp;2522, MEG&nbsp;2523, MEG&nbsp;2533, MEG&nbsp;2532, MEG&nbsp;2543, MEG&nbsp;2542, MEG&nbsp;2612, MEG&nbsp;2613, MEG&nbsp;2623, MEG&nbsp;2622, MEG&nbsp;2633, MEG&nbsp;2632, MEG&nbsp;2642, MEG&nbsp;2643')" title="(Click to open in popup)&#13;&#13;MEG&nbsp;0113, MEG&nbsp;0112, MEG&nbsp;0122, MEG&nbsp;0123, MEG&nbsp;0132, MEG&nbsp;0133, MEG&nbsp;0143, MEG&nbsp;0142, MEG&nbsp;0213, MEG&nbsp;0212, MEG&nbsp;0222, MEG&nbsp;0223, MEG&nbsp;0232, MEG&nbsp;0233, MEG&nbsp;0243, MEG&nbsp;0242, MEG&nbsp;0313, MEG&nbsp;0312, MEG&nbsp;0322, MEG&nbsp;0323, MEG&nbsp;0333, MEG&nbsp;0332, MEG&nbsp;0343, MEG&nbsp;0342, MEG&nbsp;0413, MEG&nbsp;0412, MEG&nbsp;0422, MEG&nbsp;0423, MEG&nbsp;0432, MEG&nbsp;0433, MEG&nbsp;0443, MEG&nbsp;0442, MEG&nbsp;0513, MEG&nbsp;0512, MEG&nbsp;0523, MEG&nbsp;0522, MEG&nbsp;0532, MEG&nbsp;0533, MEG&nbsp;0542, MEG&nbsp;0543, MEG&nbsp;0613, MEG&nbsp;0612, MEG&nbsp;0622, MEG&nbsp;0623, MEG&nbsp;0633, MEG&nbsp;0632, MEG&nbsp;0642, MEG&nbsp;0643, MEG&nbsp;0713, MEG&nbsp;0712, MEG&nbsp;0723, MEG&nbsp;0722, MEG&nbsp;0733, MEG&nbsp;0732, MEG&nbsp;0743, MEG&nbsp;0742, MEG&nbsp;0813, MEG&nbsp;0812, MEG&nbsp;0822, MEG&nbsp;0823, MEG&nbsp;0913, MEG&nbsp;0912, MEG&nbsp;0923, MEG&nbsp;0922, MEG&nbsp;0932, MEG&nbsp;0933, MEG&nbsp;0942, MEG&nbsp;0943, MEG&nbsp;1013, MEG&nbsp;1012, MEG&nbsp;1023, MEG&nbsp;1022, MEG&nbsp;1032, MEG&nbsp;1033, MEG&nbsp;1043, MEG&nbsp;1042, MEG&nbsp;1112, MEG&nbsp;1113, MEG&nbsp;1123, MEG&nbsp;1122, MEG&nbsp;1133, MEG&nbsp;1132, MEG&nbsp;1142, MEG&nbsp;1143, MEG&nbsp;1213, MEG&nbsp;1212, MEG&nbsp;1223, MEG&nbsp;1222, MEG&nbsp;1232, MEG&nbsp;1233, MEG&nbsp;1243, MEG&nbsp;1242, MEG&nbsp;1312, MEG&nbsp;1313, MEG&nbsp;1323, MEG&nbsp;1322, MEG&nbsp;1333, MEG&nbsp;1332, MEG&nbsp;1342, MEG&nbsp;1343, MEG&nbsp;1412, MEG&nbsp;1413, MEG&nbsp;1423, MEG&nbsp;1422, MEG&nbsp;1433, MEG&nbsp;1432, MEG&nbsp;1442, MEG&nbsp;1443, MEG&nbsp;1512, MEG&nbsp;1513, MEG&nbsp;1522, MEG&nbsp;1523, MEG&nbsp;1533, MEG&nbsp;1532, MEG&nbsp;1543, MEG&nbsp;1542, MEG&nbsp;1613, MEG&nbsp;1612, MEG&nbsp;1622, MEG&nbsp;1623, MEG&nbsp;1632, MEG&nbsp;1633, MEG&nbsp;1643, MEG&nbsp;1642, MEG&nbsp;1713, MEG&nbsp;1712, MEG&nbsp;1722, MEG&nbsp;1723, MEG&nbsp;1732, MEG&nbsp;1733, MEG&nbsp;1743, MEG&nbsp;1742, MEG&nbsp;1813, MEG&nbsp;1812, MEG&nbsp;1822, MEG&nbsp;1823, MEG&nbsp;1832, MEG&nbsp;1833, MEG&nbsp;1843, MEG&nbsp;1842, MEG&nbsp;1912, MEG&nbsp;1913, MEG&nbsp;1923, MEG&nbsp;1922, MEG&nbsp;1932, MEG&nbsp;1933, MEG&nbsp;1943, MEG&nbsp;1942, MEG&nbsp;2013, MEG&nbsp;2012, MEG&nbsp;2023, MEG&nbsp;2022, MEG&nbsp;2032, MEG&nbsp;2033, MEG&nbsp;2042, MEG&nbsp;2043, MEG&nbsp;2113, MEG&nbsp;2112, MEG&nbsp;2122, MEG&nbsp;2123, MEG&nbsp;2133, MEG&nbsp;2132, MEG&nbsp;2143, MEG&nbsp;2142, MEG&nbsp;2212, MEG&nbsp;2213, MEG&nbsp;2223, MEG&nbsp;2222, MEG&nbsp;2233, MEG&nbsp;2232, MEG&nbsp;2242, MEG&nbsp;2243, MEG&nbsp;2312, MEG&nbsp;2313, MEG&nbsp;2323, MEG&nbsp;2322, MEG&nbsp;2332, MEG&nbsp;2333, MEG&nbsp;2343, MEG&nbsp;2342, MEG&nbsp;2412, MEG&nbsp;2413, MEG&nbsp;2423, MEG&nbsp;2422, MEG&nbsp;2433, MEG&nbsp;2432, MEG&nbsp;2442, MEG&nbsp;2512, MEG&nbsp;2513, MEG&nbsp;2522, MEG&nbsp;2523, MEG&nbsp;2533, MEG&nbsp;2532, MEG&nbsp;2543, MEG&nbsp;2542, MEG&nbsp;2612, MEG&nbsp;2613, MEG&nbsp;2623, MEG&nbsp;2622, MEG&nbsp;2633, MEG&nbsp;2632, MEG&nbsp;2642, MEG&nbsp;2643">
+            203
+        </button>
+
+
+
+        and <button class="mne-ch-names-btn sd-sphinx-override sd-btn sd-btn-info sd-text-wrap sd-shadow-sm" onclick="alert('Bad Gradiometers:\n\nMEG&nbsp;2443')" title="(Click to open in popup)&#13;&#13;MEG&nbsp;2443">
+            1 bad
+        </button>
+
+    </td>
+</tr>
+
+
+<tr class="repr-element channels-a3c68bc3-1788-4ba7-8edb-f6f0066e3643 ">
+    <td class="mne-repr-section-toggle"></td>
+    <td>EEG</td>
+    <td>
+        <button class="mne-ch-names-btn sd-sphinx-override sd-btn sd-btn-info sd-text-wrap sd-shadow-sm" onclick="alert('Good EEG:\n\nEEG&nbsp;001, EEG&nbsp;002, EEG&nbsp;003, EEG&nbsp;004, EEG&nbsp;005, EEG&nbsp;006, EEG&nbsp;007, EEG&nbsp;008, EEG&nbsp;009, EEG&nbsp;010, EEG&nbsp;011, EEG&nbsp;012, EEG&nbsp;013, EEG&nbsp;014, EEG&nbsp;015, EEG&nbsp;016, EEG&nbsp;017, EEG&nbsp;018, EEG&nbsp;019, EEG&nbsp;020, EEG&nbsp;021, EEG&nbsp;022, EEG&nbsp;023, EEG&nbsp;024, EEG&nbsp;025, EEG&nbsp;026, EEG&nbsp;027, EEG&nbsp;028, EEG&nbsp;029, EEG&nbsp;030, EEG&nbsp;031, EEG&nbsp;032, EEG&nbsp;033, EEG&nbsp;034, EEG&nbsp;035, EEG&nbsp;036, EEG&nbsp;037, EEG&nbsp;038, EEG&nbsp;039, EEG&nbsp;040, EEG&nbsp;041, EEG&nbsp;042, EEG&nbsp;043, EEG&nbsp;044, EEG&nbsp;045, EEG&nbsp;046, EEG&nbsp;047, EEG&nbsp;048, EEG&nbsp;049, EEG&nbsp;050, EEG&nbsp;051, EEG&nbsp;052, EEG&nbsp;054, EEG&nbsp;055, EEG&nbsp;056, EEG&nbsp;057, EEG&nbsp;058, EEG&nbsp;059, EEG&nbsp;060')" title="(Click to open in popup)&#13;&#13;EEG&nbsp;001, EEG&nbsp;002, EEG&nbsp;003, EEG&nbsp;004, EEG&nbsp;005, EEG&nbsp;006, EEG&nbsp;007, EEG&nbsp;008, EEG&nbsp;009, EEG&nbsp;010, EEG&nbsp;011, EEG&nbsp;012, EEG&nbsp;013, EEG&nbsp;014, EEG&nbsp;015, EEG&nbsp;016, EEG&nbsp;017, EEG&nbsp;018, EEG&nbsp;019, EEG&nbsp;020, EEG&nbsp;021, EEG&nbsp;022, EEG&nbsp;023, EEG&nbsp;024, EEG&nbsp;025, EEG&nbsp;026, EEG&nbsp;027, EEG&nbsp;028, EEG&nbsp;029, EEG&nbsp;030, EEG&nbsp;031, EEG&nbsp;032, EEG&nbsp;033, EEG&nbsp;034, EEG&nbsp;035, EEG&nbsp;036, EEG&nbsp;037, EEG&nbsp;038, EEG&nbsp;039, EEG&nbsp;040, EEG&nbsp;041, EEG&nbsp;042, EEG&nbsp;043, EEG&nbsp;044, EEG&nbsp;045, EEG&nbsp;046, EEG&nbsp;047, EEG&nbsp;048, EEG&nbsp;049, EEG&nbsp;050, EEG&nbsp;051, EEG&nbsp;052, EEG&nbsp;054, EEG&nbsp;055, EEG&nbsp;056, EEG&nbsp;057, EEG&nbsp;058, EEG&nbsp;059, EEG&nbsp;060">
+            59
+        </button>
+
+
+
+        and <button class="mne-ch-names-btn sd-sphinx-override sd-btn sd-btn-info sd-text-wrap sd-shadow-sm" onclick="alert('Bad EEG:\n\nEEG&nbsp;053')" title="(Click to open in popup)&#13;&#13;EEG&nbsp;053">
+            1 bad
+        </button>
+
+    </td>
+</tr>
+
+
+<tr class="repr-element channels-a3c68bc3-1788-4ba7-8edb-f6f0066e3643 ">
+    <td class="mne-repr-section-toggle"></td>
+    <td>EOG</td>
+    <td>
+        <button class="mne-ch-names-btn sd-sphinx-override sd-btn sd-btn-info sd-text-wrap sd-shadow-sm" onclick="alert('Good EOG:\n\nEOG&nbsp;061')" title="(Click to open in popup)&#13;&#13;EOG&nbsp;061">
+            1
+        </button>
+
+
+    </td>
+</tr>
+
+
+<tr class="repr-element channels-a3c68bc3-1788-4ba7-8edb-f6f0066e3643 ">
+    <td class="mne-repr-section-toggle"></td>
+    <td>Stimulus</td>
+    <td>
+        <button class="mne-ch-names-btn sd-sphinx-override sd-btn sd-btn-info sd-text-wrap sd-shadow-sm" onclick="alert('Good Stimulus:\n\nSTI&nbsp;001, STI&nbsp;002, STI&nbsp;003, STI&nbsp;004, STI&nbsp;005, STI&nbsp;006, STI&nbsp;014, STI&nbsp;015, STI&nbsp;016')" title="(Click to open in popup)&#13;&#13;STI&nbsp;001, STI&nbsp;002, STI&nbsp;003, STI&nbsp;004, STI&nbsp;005, STI&nbsp;006, STI&nbsp;014, STI&nbsp;015, STI&nbsp;016">
+            9
+        </button>
+
+
+    </td>
+</tr>
+
+
+<tr class="repr-element channels-a3c68bc3-1788-4ba7-8edb-f6f0066e3643 ">
+    <td class="mne-repr-section-toggle"></td>
+    <td>Head & sensor digitization</td>
+
+    <td>146 points</td>
+
+</tr>
+
+
+
+
+
+
+
+
+<tr class="mne-repr-section-header filters-ad704dbf-06ba-487c-844d-556357cb4bea"
+     title="Hide section"
+    onclick="toggleVisibility('filters-ad704dbf-06ba-487c-844d-556357cb4bea')">
+    <th class="mne-repr-section-toggle">
+        <button >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></svg>
+        </button>
+    </th>
+    <th colspan="2">
+        <strong>Filters</strong>
+    </th>
+</tr>
+
+
+<tr class="repr-element filters-ad704dbf-06ba-487c-844d-556357cb4bea ">
+    <td class="mne-repr-section-toggle"></td>
+    <td>Highpass</td>
+    <td>0.10 Hz</td>
+</tr>
+
+
+<tr class="repr-element filters-ad704dbf-06ba-487c-844d-556357cb4bea ">
+    <td class="mne-repr-section-toggle"></td>
+    <td>Lowpass</td>
+    <td>40.00 Hz</td>
+</tr>
+
+
+<tr class="repr-element filters-ad704dbf-06ba-487c-844d-556357cb4bea ">
+    <td class="mne-repr-section-toggle"></td>
+    <td>Projections</td>
+    <td>
+
+        PCA-v1 (on)
+        <br />
+
+        PCA-v2 (on)
+        <br />
+
+        PCA-v3 (on)
+        <br />
+
+        Average EEG reference (on)
+
+
+    </td>
+</tr>
+
+</table>
+</div>
+<br />
+<br /><p>It’s important that the model RDM and the epochs are in the same order, so that each
+row in the model RDM will correspond to an epoch. The model RDM will be easier to
+interpret visually if the data is ordered such that all epochs belonging to the same
+experimental condition are right next to each-other, so patterns jump out. This can be
+achieved by first splitting the epochs by experimental condition and then
+concatenating them together again.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">epoch_splits</span></a> <span class="o">=</span> <span class="p">[</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-mne sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://mne.tools/stable/generated/mne.EpochsArray.html#mne.EpochsArray" title="mne.EpochsArray"><span class="n">epochs</span></a><span class="p">[</span><span class="n">cl</span><span class="p">]</span> <span class="k">for</span> <span class="n">cl</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">audio/left</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">audio/right</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">visual/left</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">visual/right</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span><span class="p">]</span><span class="w">
+</span><a class="sphx-glr-backref-module-mne sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://mne.tools/stable/generated/mne.EpochsArray.html#mne.EpochsArray" title="mne.EpochsArray"><span class="n">epochs</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-mne sphx-glr-backref-type-py-function reference external" href="https://mne.tools/stable/generated/mne.concatenate_epochs.html#mne.concatenate_epochs" title="mne.concatenate_epochs"><span class="n">mne</span><span class="o">.</span><span class="n">concatenate_epochs</span></a><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">epoch_splits</span></a><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>Now that the epochs are in the proper order, we can create a RDM based on the
+experimental conditions. This type of RDM is referred to as a “sensitivity RDM”. Let’s
+create a sensitivity RDM that will pick up the left auditory response when RSA-ed
+against the MEG data. Since we want to capture areas where left beeps generate a large
+signal, we specify that left beeps should be similar to other left beeps. Since we do
+not want areas where visual stimuli generate a large signal, we specify that beeps
+must be different from visual stimuli. Furthermore, since in areas where visual
+stimuli generate only a small signal, random noise will dominate, we also specify that
+visual stimuli are different from other visual stimuli. Finally left and right
+auditory beeps will be somewhat similar.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">sensitivity_metric</span><span class="p">(</span><span class="n">event_id_1</span><span class="p">,</span> <span class="n">event_id_2</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Determine similarity between two epochs, given their event ids.&quot;&quot;&quot;</span><span class="w">
+</span>    <span class="k">if</span> <span class="n">event_id_1</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">event_id_2</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span><span class="w">
+</span>        <span class="k">return</span> <span class="mi">0</span>  <span class="c1"># Completely similar</span><span class="w">
+</span>    <span class="k">if</span> <span class="n">event_id_1</span> <span class="o">==</span> <span class="mi">2</span> <span class="ow">and</span> <span class="n">event_id_2</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span><span class="w">
+</span>        <span class="k">return</span> <span class="mf">0.5</span>  <span class="c1"># Somewhat similar</span><span class="w">
+</span>    <span class="k">elif</span> <span class="n">event_id_1</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">event_id_2</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span><span class="w">
+</span>        <span class="k">return</span> <span class="mf">0.5</span>  <span class="c1"># Somewhat similar</span><span class="w">
+</span>    <span class="k">elif</span> <span class="n">event_id_1</span> <span class="o">==</span> <span class="mi">2</span> <span class="ow">and</span> <span class="n">event_id_1</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span><span class="w">
+</span>        <span class="k">return</span> <span class="mf">0.5</span>  <span class="c1"># Somewhat similar</span><span class="w">
+</span>    <span class="k">else</span><span class="p">:</span><span class="w">
+</span>        <span class="k">return</span> <span class="mi">1</span>  <span class="c1"># Not similar at all</span><span class="w">
+</span><span class="w">
+</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">model_rdm</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-mne_rsa sphx-glr-backref-type-py-function reference internal" href="../../functions/mne_rsa.compute_rdm.html#mne_rsa.compute_rdm" title="mne_rsa.compute_rdm"><span class="n">mne_rsa</span><span class="o">.</span><span class="n">compute_rdm</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">epochs</span><span class="o">.</span><span class="n">events</span></a><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="n">sensitivity_metric</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-mne_rsa sphx-glr-backref-type-py-function reference internal" href="../../functions/mne_rsa.plot_rdms.html#mne_rsa.plot_rdms" title="mne_rsa.plot_rdms"><span class="n">mne_rsa</span><span class="o">.</span><span class="n">plot_rdms</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">model_rdm</span></a><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Model RDM</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_plot_surface_001.png" srcset="../../_images/sphx_glr_plot_surface_001.png" alt="Model RDM" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;Figure size 200x200 with 2 Axes&gt;
+</pre></div>
+</div>
+<p>This example is going to be on source-level, so let’s load the inverse operator and
+apply it to obtain a cortical surface source estimate for each epoch. To speed up the
+computation, we going to load an inverse operator from the testing dataset that was
+created using a sparse source space with not too many vertices.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-mne-minimum_norm sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://mne.tools/stable/generated/mne.minimum_norm.InverseOperator.html#mne.minimum_norm.InverseOperator" title="mne.minimum_norm.InverseOperator"><span class="n">inv</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-mne-minimum_norm sphx-glr-backref-type-py-function reference external" href="https://mne.tools/stable/generated/mne.minimum_norm.read_inverse_operator.html#mne.minimum_norm.read_inverse_operator" title="mne.minimum_norm.read_inverse_operator"><span class="n">mne</span><span class="o">.</span><span class="n">minimum_norm</span><span class="o">.</span><span class="n">read_inverse_operator</span></a><span class="p">(</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-pathlib sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.PosixPath" title="pathlib.PosixPath"><span class="n">testing_path</span></a> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">sample_audvis_trunc-meg-eeg-oct-4-meg-inv.fif</span><span class="s2">&quot;</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>Especially when creating source estimates for single epochs, it is important to think
+what source orientations to use. Setting <code class="docutils literal notranslate"><span class="pre">pick_ori=&quot;vector&quot;</span></code> is a solid choice,
+which means using all three XYZ components of the estimated source activity, and so is
+<code class="docutils literal notranslate"><span class="pre">pick_ori=&quot;normal&quot;</span></code> which means using the source ortientation orthogonal to the
+cortex. See the
+<a class="reference external" href="MNE-Pythontutorialondipoleorientations">https://mne.tools/stable/auto_tutorials/inverse/35_dipole_orientations.html</a> for more details.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">epochs_stc</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-mne-minimum_norm sphx-glr-backref-type-py-function reference external" href="https://mne.tools/stable/generated/mne.minimum_norm.apply_inverse_epochs.html#mne.minimum_norm.apply_inverse_epochs" title="mne.minimum_norm.apply_inverse_epochs"><span class="n">mne</span><span class="o">.</span><span class="n">minimum_norm</span><span class="o">.</span><span class="n">apply_inverse_epochs</span></a><span class="p">(</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-mne sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://mne.tools/stable/generated/mne.EpochsArray.html#mne.EpochsArray" title="mne.EpochsArray"><span class="n">epochs</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-mne-minimum_norm sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://mne.tools/stable/generated/mne.minimum_norm.InverseOperator.html#mne.minimum_norm.InverseOperator" title="mne.minimum_norm.InverseOperator"><span class="n">inv</span></a><span class="p">,</span> <span class="n">lambda2</span><span class="o">=</span><span class="mf">0.1111</span><span class="p">,</span> <span class="n">pick_ori</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">vector</span><span class="s2">&quot;</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>Performing the RSA. This will take some time. Consider increasing <code class="docutils literal notranslate"><span class="pre">n_jobs</span></code> to
+parallelize the computation across multiple CPUs.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-mne sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://mne.tools/stable/generated/mne.SourceEstimate.html#mne.SourceEstimate" title="mne.SourceEstimate"><span class="n">rsa_vals</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-mne_rsa sphx-glr-backref-type-py-function reference internal" href="../../functions/mne_rsa.rsa_stcs.html#mne_rsa.rsa_stcs" title="mne_rsa.rsa_stcs"><span class="n">mne_rsa</span><span class="o">.</span><span class="n">rsa_stcs</span></a><span class="p">(</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="list"><span class="n">epochs_stc</span></a><span class="p">,</span>  <span class="c1"># The source localized epochs</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">model_rdm</span></a><span class="p">,</span>  <span class="c1"># The model RDM we constructed above</span><span class="w">
+</span>    <span class="n">src</span><span class="o">=</span><a class="sphx-glr-backref-module-mne-minimum_norm sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://mne.tools/stable/generated/mne.minimum_norm.InverseOperator.html#mne.minimum_norm.InverseOperator" title="mne.minimum_norm.InverseOperator"><span class="n">inv</span></a><span class="p">[</span><span class="s2">&quot;</span><span class="s2">src</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span>  <span class="c1"># The inverse operator has our source space</span><span class="w">
+</span>    <span class="n">stc_rdm_metric</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">correlation</span><span class="s2">&quot;</span><span class="p">,</span>  <span class="c1"># Metric to compute the MEG RDMs</span><span class="w">
+</span>    <span class="n">rsa_metric</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">kendall-tau-a</span><span class="s2">&quot;</span><span class="p">,</span>  <span class="c1"># Metric to compare model and EEG RDMs</span><span class="w">
+</span>    <span class="n">spatial_radius</span><span class="o">=</span><span class="mf">0.02</span><span class="p">,</span>  <span class="c1"># Spatial radius of the searchlight patch</span><span class="w">
+</span>    <span class="n">temporal_radius</span><span class="o">=</span><span class="mf">0.02</span><span class="p">,</span>  <span class="c1"># Temporal radius of the searchlight path</span><span class="w">
+</span>    <span class="n">tmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="w">
+</span>    <span class="n">tmax</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>  <span class="c1"># To save time, only analyze this time interval</span><span class="w">
+</span>    <span class="n">n_jobs</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>  <span class="c1"># Only use one CPU core. Increase this for more speed.</span><span class="w">
+</span>    <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span>  <span class="c1"># Set to True to display a progress bar</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># Find the searchlight patch with highest RSA score</span><span class="w">
+</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.int64" title="numpy.int64"><span class="n">peak_vertex</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">peak_time</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-mne sphx-glr-backref-type-py-method reference external" href="https://mne.tools/stable/generated/mne.SourceEstimate.html#mne.SourceEstimate.get_peak" title="mne.SourceEstimate.get_peak"><span class="n">rsa_vals</span><span class="o">.</span><span class="n">get_peak</span></a><span class="p">(</span><span class="n">vert_as_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># Plot the result at the timepoint where the maximum RSA value occurs.</span><span class="w">
+</span><a class="sphx-glr-backref-module-mne sphx-glr-backref-type-py-method reference external" href="https://mne.tools/stable/generated/mne.SourceEstimate.html#mne.SourceEstimate.plot" title="mne.SourceEstimate.plot"><span class="n">rsa_vals</span><span class="o">.</span><span class="n">plot</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">sample</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-pathlib sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.PosixPath" title="pathlib.PosixPath"><span class="n">subjects_dir</span></a><span class="o">=</span><a class="sphx-glr-backref-module-pathlib sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.PosixPath" title="pathlib.PosixPath"><span class="n">subjects_dir</span></a><span class="p">,</span> <span class="n">initial_time</span><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.float64" title="numpy.float64"><span class="n">peak_time</span></a><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_plot_surface_002.png" srcset="../../_images/sphx_glr_plot_surface_002.png" alt="plot surface" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Calculating source space distances (limit=20.0 mm)...
+Not adding patch information, dist_limit too small
+Performing RSA between SourceEstimates and 1 model RDM(s)
+    Spatial radius: 0.02 meters
+    Using 498 vertices
+    Temporal radius: 2 samples
+    Time interval: 0-0.3 seconds
+    Number of searchlight patches: 14940
+
+  0%|          | 0/14940 [00:00&lt;?, ?patch/s]Creating spatio-temporal searchlight patches
+
+  0%|          | 19/14940 [00:00&lt;01:22, 180.40patch/s]
+  0%|          | 38/14940 [00:00&lt;01:21, 181.74patch/s]
+  0%|          | 57/14940 [00:00&lt;01:21, 183.50patch/s]
+  1%|          | 76/14940 [00:00&lt;01:20, 184.75patch/s]
+  1%|          | 95/14940 [00:00&lt;01:20, 184.90patch/s]
+  1%|          | 114/14940 [00:00&lt;01:21, 183.00patch/s]
+  1%|          | 133/14940 [00:00&lt;01:21, 181.86patch/s]
+  1%|          | 152/14940 [00:00&lt;01:21, 180.77patch/s]
+  1%|          | 171/14940 [00:00&lt;01:21, 180.21patch/s]
+  1%|▏         | 190/14940 [00:01&lt;01:21, 180.67patch/s]
+  1%|▏         | 209/14940 [00:01&lt;01:20, 182.55patch/s]
+  2%|▏         | 228/14940 [00:01&lt;01:20, 182.80patch/s]
+  2%|▏         | 247/14940 [00:01&lt;01:20, 183.02patch/s]
+  2%|▏         | 266/14940 [00:01&lt;01:20, 182.80patch/s]
+  2%|▏         | 285/14940 [00:01&lt;01:20, 181.42patch/s]
+  2%|▏         | 304/14940 [00:01&lt;01:20, 180.75patch/s]
+  2%|▏         | 323/14940 [00:01&lt;01:20, 181.37patch/s]
+  2%|▏         | 342/14940 [00:01&lt;01:20, 182.26patch/s]
+  2%|▏         | 361/14940 [00:01&lt;01:19, 183.17patch/s]
+  3%|▎         | 380/14940 [00:02&lt;01:20, 180.93patch/s]
+  3%|▎         | 399/14940 [00:02&lt;01:20, 180.00patch/s]
+  3%|▎         | 418/14940 [00:02&lt;01:20, 179.63patch/s]
+  3%|▎         | 437/14940 [00:02&lt;01:19, 181.40patch/s]
+  3%|▎         | 456/14940 [00:02&lt;01:19, 182.53patch/s]
+  3%|▎         | 475/14940 [00:02&lt;01:18, 183.43patch/s]
+  3%|▎         | 494/14940 [00:02&lt;01:18, 184.70patch/s]
+  3%|▎         | 513/14940 [00:02&lt;01:18, 184.41patch/s]
+  4%|▎         | 532/14940 [00:02&lt;01:18, 182.91patch/s]
+  4%|▎         | 551/14940 [00:03&lt;01:19, 181.61patch/s]
+  4%|▍         | 570/14940 [00:03&lt;01:19, 181.14patch/s]
+  4%|▍         | 589/14940 [00:03&lt;01:19, 180.70patch/s]
+  4%|▍         | 608/14940 [00:03&lt;01:19, 179.72patch/s]
+  4%|▍         | 626/14940 [00:03&lt;01:19, 179.01patch/s]
+  4%|▍         | 644/14940 [00:03&lt;01:19, 178.71patch/s]
+  4%|▍         | 662/14940 [00:03&lt;01:19, 178.66patch/s]
+  5%|▍         | 680/14940 [00:03&lt;01:19, 178.36patch/s]
+  5%|▍         | 698/14940 [00:03&lt;01:20, 177.54patch/s]
+  5%|▍         | 716/14940 [00:03&lt;01:19, 177.93patch/s]
+  5%|▍         | 735/14940 [00:04&lt;01:19, 179.73patch/s]
+  5%|▌         | 754/14940 [00:04&lt;01:18, 180.80patch/s]
+  5%|▌         | 773/14940 [00:04&lt;01:18, 180.54patch/s]
+  5%|▌         | 792/14940 [00:04&lt;01:19, 179.06patch/s]
+  5%|▌         | 810/14940 [00:04&lt;01:19, 178.22patch/s]
+  6%|▌         | 828/14940 [00:04&lt;01:19, 177.78patch/s]
+  6%|▌         | 846/14940 [00:04&lt;01:19, 178.20patch/s]
+  6%|▌         | 864/14940 [00:04&lt;01:19, 178.07patch/s]
+  6%|▌         | 882/14940 [00:04&lt;01:19, 176.50patch/s]
+  6%|▌         | 900/14940 [00:04&lt;01:20, 175.00patch/s]
+  6%|▌         | 918/14940 [00:05&lt;01:20, 174.02patch/s]
+  6%|▋         | 936/14940 [00:05&lt;01:19, 175.16patch/s]
+  6%|▋         | 955/14940 [00:05&lt;01:18, 178.60patch/s]
+  7%|▋         | 973/14940 [00:05&lt;01:18, 177.33patch/s]
+  7%|▋         | 991/14940 [00:05&lt;01:18, 177.51patch/s]
+  7%|▋         | 1010/14940 [00:05&lt;01:17, 180.46patch/s]
+  7%|▋         | 1029/14940 [00:05&lt;01:17, 180.20patch/s]
+  7%|▋         | 1048/14940 [00:05&lt;01:17, 178.96patch/s]
+  7%|▋         | 1067/14940 [00:05&lt;01:17, 179.26patch/s]
+  7%|▋         | 1086/14940 [00:06&lt;01:17, 179.65patch/s]
+  7%|▋         | 1105/14940 [00:06&lt;01:16, 180.75patch/s]
+  8%|▊         | 1124/14940 [00:06&lt;01:16, 181.48patch/s]
+  8%|▊         | 1143/14940 [00:06&lt;01:15, 181.76patch/s]
+  8%|▊         | 1162/14940 [00:06&lt;01:15, 182.46patch/s]
+  8%|▊         | 1181/14940 [00:06&lt;01:15, 183.13patch/s]
+  8%|▊         | 1200/14940 [00:06&lt;01:14, 184.04patch/s]
+  8%|▊         | 1219/14940 [00:06&lt;01:14, 185.25patch/s]
+  8%|▊         | 1238/14940 [00:06&lt;01:14, 184.43patch/s]
+  8%|▊         | 1257/14940 [00:06&lt;01:14, 183.24patch/s]
+  9%|▊         | 1276/14940 [00:07&lt;01:15, 181.60patch/s]
+  9%|▊         | 1295/14940 [00:07&lt;01:15, 180.77patch/s]
+  9%|▉         | 1314/14940 [00:07&lt;01:15, 180.00patch/s]
+  9%|▉         | 1333/14940 [00:07&lt;01:15, 179.25patch/s]
+  9%|▉         | 1351/14940 [00:07&lt;01:15, 179.36patch/s]
+  9%|▉         | 1370/14940 [00:07&lt;01:15, 179.99patch/s]
+  9%|▉         | 1389/14940 [00:07&lt;01:15, 178.68patch/s]
+  9%|▉         | 1407/14940 [00:07&lt;01:16, 177.94patch/s]
+ 10%|▉         | 1425/14940 [00:07&lt;01:16, 177.79patch/s]
+ 10%|▉         | 1443/14940 [00:08&lt;01:16, 177.34patch/s]
+ 10%|▉         | 1461/14940 [00:08&lt;01:16, 175.88patch/s]
+ 10%|▉         | 1479/14940 [00:08&lt;01:16, 176.94patch/s]
+ 10%|█         | 1498/14940 [00:08&lt;01:14, 179.78patch/s]
+ 10%|█         | 1516/14940 [00:08&lt;01:14, 179.37patch/s]
+ 10%|█         | 1534/14940 [00:08&lt;01:14, 179.54patch/s]
+ 10%|█         | 1553/14940 [00:08&lt;01:14, 180.35patch/s]
+ 11%|█         | 1572/14940 [00:08&lt;01:15, 178.18patch/s]
+ 11%|█         | 1590/14940 [00:08&lt;01:15, 175.92patch/s]
+ 11%|█         | 1609/14940 [00:08&lt;01:15, 177.19patch/s]
+ 11%|█         | 1627/14940 [00:09&lt;01:15, 176.35patch/s]
+ 11%|█         | 1645/14940 [00:09&lt;01:16, 174.92patch/s]
+ 11%|█         | 1663/14940 [00:09&lt;01:15, 176.34patch/s]
+ 11%|█▏        | 1682/14940 [00:09&lt;01:14, 177.67patch/s]
+ 11%|█▏        | 1700/14940 [00:09&lt;01:15, 174.90patch/s]
+ 11%|█▏        | 1718/14940 [00:09&lt;01:15, 175.00patch/s]
+ 12%|█▏        | 1737/14940 [00:09&lt;01:14, 177.64patch/s]
+ 12%|█▏        | 1756/14940 [00:09&lt;01:13, 180.31patch/s]
+ 12%|█▏        | 1775/14940 [00:09&lt;01:13, 180.08patch/s]
+ 12%|█▏        | 1794/14940 [00:09&lt;01:14, 176.38patch/s]
+ 12%|█▏        | 1812/14940 [00:10&lt;01:15, 173.01patch/s]
+ 12%|█▏        | 1830/14940 [00:10&lt;01:16, 170.60patch/s]
+ 12%|█▏        | 1848/14940 [00:10&lt;01:15, 172.55patch/s]
+ 12%|█▏        | 1867/14940 [00:10&lt;01:14, 174.94patch/s]
+ 13%|█▎        | 1886/14940 [00:10&lt;01:13, 177.84patch/s]
+ 13%|█▎        | 1904/14940 [00:10&lt;01:13, 178.32patch/s]
+ 13%|█▎        | 1922/14940 [00:10&lt;01:13, 178.24patch/s]
+ 13%|█▎        | 1940/14940 [00:10&lt;01:12, 178.73patch/s]
+ 13%|█▎        | 1959/14940 [00:10&lt;01:12, 179.78patch/s]
+ 13%|█▎        | 1978/14940 [00:11&lt;01:11, 181.50patch/s]
+ 13%|█▎        | 1997/14940 [00:11&lt;01:11, 179.87patch/s]
+ 13%|█▎        | 2015/14940 [00:11&lt;01:12, 179.12patch/s]
+ 14%|█▎        | 2033/14940 [00:11&lt;01:12, 178.62patch/s]
+ 14%|█▎        | 2051/14940 [00:11&lt;01:12, 178.51patch/s]
+ 14%|█▍        | 2070/14940 [00:11&lt;01:11, 179.91patch/s]
+ 14%|█▍        | 2088/14940 [00:11&lt;01:11, 179.81patch/s]
+ 14%|█▍        | 2106/14940 [00:11&lt;01:11, 179.82patch/s]
+ 14%|█▍        | 2125/14940 [00:11&lt;01:10, 180.97patch/s]
+ 14%|█▍        | 2144/14940 [00:11&lt;01:11, 180.22patch/s]
+ 14%|█▍        | 2163/14940 [00:12&lt;01:11, 178.82patch/s]
+ 15%|█▍        | 2181/14940 [00:12&lt;01:12, 175.30patch/s]
+ 15%|█▍        | 2199/14940 [00:12&lt;01:12, 175.54patch/s]
+ 15%|█▍        | 2218/14940 [00:12&lt;01:11, 178.26patch/s]
+ 15%|█▍        | 2236/14940 [00:12&lt;01:12, 175.49patch/s]
+ 15%|█▌        | 2254/14940 [00:12&lt;01:12, 174.24patch/s]
+ 15%|█▌        | 2273/14940 [00:12&lt;01:11, 176.41patch/s]
+ 15%|█▌        | 2291/14940 [00:12&lt;01:12, 174.93patch/s]
+ 15%|█▌        | 2309/14940 [00:12&lt;01:13, 172.56patch/s]
+ 16%|█▌        | 2327/14940 [00:12&lt;01:12, 174.09patch/s]
+ 16%|█▌        | 2345/14940 [00:13&lt;01:11, 174.93patch/s]
+ 16%|█▌        | 2363/14940 [00:13&lt;01:11, 175.50patch/s]
+ 16%|█▌        | 2381/14940 [00:13&lt;01:12, 174.07patch/s]
+ 16%|█▌        | 2399/14940 [00:13&lt;01:12, 172.63patch/s]
+ 16%|█▌        | 2417/14940 [00:13&lt;01:13, 171.24patch/s]
+ 16%|█▋        | 2435/14940 [00:13&lt;01:13, 171.07patch/s]
+ 16%|█▋        | 2454/14940 [00:13&lt;01:11, 174.58patch/s]
+ 17%|█▋        | 2472/14940 [00:13&lt;01:10, 176.10patch/s]
+ 17%|█▋        | 2490/14940 [00:13&lt;01:10, 176.71patch/s]
+ 17%|█▋        | 2508/14940 [00:14&lt;01:11, 173.14patch/s]
+ 17%|█▋        | 2526/14940 [00:14&lt;01:11, 172.75patch/s]
+ 17%|█▋        | 2545/14940 [00:14&lt;01:10, 175.66patch/s]
+ 17%|█▋        | 2564/14940 [00:14&lt;01:09, 177.57patch/s]
+ 17%|█▋        | 2582/14940 [00:14&lt;01:09, 178.05patch/s]
+ 17%|█▋        | 2600/14940 [00:14&lt;01:10, 176.15patch/s]
+ 18%|█▊        | 2618/14940 [00:14&lt;01:10, 175.70patch/s]
+ 18%|█▊        | 2637/14940 [00:14&lt;01:09, 177.11patch/s]
+ 18%|█▊        | 2656/14940 [00:14&lt;01:08, 178.61patch/s]
+ 18%|█▊        | 2674/14940 [00:14&lt;01:08, 178.68patch/s]
+ 18%|█▊        | 2692/14940 [00:15&lt;01:08, 178.71patch/s]
+ 18%|█▊        | 2710/14940 [00:15&lt;01:08, 178.73patch/s]
+ 18%|█▊        | 2729/14940 [00:15&lt;01:08, 179.15patch/s]
+ 18%|█▊        | 2747/14940 [00:15&lt;01:09, 175.89patch/s]
+ 19%|█▊        | 2765/14940 [00:15&lt;01:09, 173.96patch/s]
+ 19%|█▊        | 2783/14940 [00:15&lt;01:10, 173.19patch/s]
+ 19%|█▊        | 2801/14940 [00:15&lt;01:10, 171.62patch/s]
+ 19%|█▉        | 2819/14940 [00:15&lt;01:10, 172.26patch/s]
+ 19%|█▉        | 2837/14940 [00:15&lt;01:10, 171.09patch/s]
+ 19%|█▉        | 2855/14940 [00:16&lt;01:10, 170.80patch/s]
+ 19%|█▉        | 2873/14940 [00:16&lt;01:10, 171.41patch/s]
+ 19%|█▉        | 2891/14940 [00:16&lt;01:09, 172.27patch/s]
+ 19%|█▉        | 2909/14940 [00:16&lt;01:09, 173.55patch/s]
+ 20%|█▉        | 2927/14940 [00:16&lt;01:08, 174.34patch/s]
+ 20%|█▉        | 2945/14940 [00:16&lt;01:08, 174.06patch/s]
+ 20%|█▉        | 2963/14940 [00:16&lt;01:09, 172.88patch/s]
+ 20%|█▉        | 2981/14940 [00:16&lt;01:08, 173.44patch/s]
+ 20%|██        | 2999/14940 [00:16&lt;01:08, 175.32patch/s]
+ 20%|██        | 3017/14940 [00:16&lt;01:08, 174.36patch/s]
+ 20%|██        | 3035/14940 [00:17&lt;01:08, 174.17patch/s]
+ 20%|██        | 3053/14940 [00:17&lt;01:07, 174.89patch/s]
+ 21%|██        | 3071/14940 [00:17&lt;01:07, 175.59patch/s]
+ 21%|██        | 3089/14940 [00:17&lt;01:07, 176.67patch/s]
+ 21%|██        | 3108/14940 [00:17&lt;01:06, 178.46patch/s]
+ 21%|██        | 3126/14940 [00:17&lt;01:06, 177.60patch/s]
+ 21%|██        | 3144/14940 [00:17&lt;01:07, 174.36patch/s]
+ 21%|██        | 3162/14940 [00:17&lt;01:07, 174.28patch/s]
+ 21%|██▏       | 3181/14940 [00:17&lt;01:06, 175.83patch/s]
+ 21%|██▏       | 3199/14940 [00:17&lt;01:07, 173.25patch/s]
+ 22%|██▏       | 3217/14940 [00:18&lt;01:08, 171.71patch/s]
+ 22%|██▏       | 3235/14940 [00:18&lt;01:07, 172.69patch/s]
+ 22%|██▏       | 3253/14940 [00:18&lt;01:07, 173.03patch/s]
+ 22%|██▏       | 3271/14940 [00:18&lt;01:06, 174.64patch/s]
+ 22%|██▏       | 3289/14940 [00:18&lt;01:06, 175.38patch/s]
+ 22%|██▏       | 3307/14940 [00:18&lt;01:06, 175.19patch/s]
+ 22%|██▏       | 3325/14940 [00:18&lt;01:06, 173.85patch/s]
+ 22%|██▏       | 3343/14940 [00:18&lt;01:06, 174.30patch/s]
+ 22%|██▏       | 3361/14940 [00:18&lt;01:05, 175.84patch/s]
+ 23%|██▎       | 3379/14940 [00:19&lt;01:05, 176.76patch/s]
+ 23%|██▎       | 3397/14940 [00:19&lt;01:05, 177.50patch/s]
+ 23%|██▎       | 3415/14940 [00:19&lt;01:04, 177.96patch/s]
+ 23%|██▎       | 3433/14940 [00:19&lt;01:04, 178.07patch/s]
+ 23%|██▎       | 3451/14940 [00:19&lt;01:04, 177.40patch/s]
+ 23%|██▎       | 3469/14940 [00:19&lt;01:05, 176.09patch/s]
+ 23%|██▎       | 3487/14940 [00:19&lt;01:05, 176.12patch/s]
+ 23%|██▎       | 3505/14940 [00:19&lt;01:04, 177.07patch/s]
+ 24%|██▎       | 3523/14940 [00:19&lt;01:04, 177.30patch/s]
+ 24%|██▎       | 3541/14940 [00:19&lt;01:04, 177.88patch/s]
+ 24%|██▍       | 3559/14940 [00:20&lt;01:04, 177.64patch/s]
+ 24%|██▍       | 3577/14940 [00:20&lt;01:04, 177.45patch/s]
+ 24%|██▍       | 3595/14940 [00:20&lt;01:03, 178.05patch/s]
+ 24%|██▍       | 3613/14940 [00:20&lt;01:03, 178.13patch/s]
+ 24%|██▍       | 3631/14940 [00:20&lt;01:03, 178.40patch/s]
+ 24%|██▍       | 3649/14940 [00:20&lt;01:04, 174.40patch/s]
+ 25%|██▍       | 3667/14940 [00:20&lt;01:04, 173.69patch/s]
+ 25%|██▍       | 3685/14940 [00:20&lt;01:04, 175.20patch/s]
+ 25%|██▍       | 3703/14940 [00:20&lt;01:04, 173.15patch/s]
+ 25%|██▍       | 3721/14940 [00:20&lt;01:05, 170.98patch/s]
+ 25%|██▌       | 3739/14940 [00:21&lt;01:05, 170.10patch/s]
+ 25%|██▌       | 3757/14940 [00:21&lt;01:05, 170.84patch/s]
+ 25%|██▌       | 3775/14940 [00:21&lt;01:04, 173.17patch/s]
+ 25%|██▌       | 3793/14940 [00:21&lt;01:04, 174.14patch/s]
+ 26%|██▌       | 3811/14940 [00:21&lt;01:03, 174.72patch/s]
+ 26%|██▌       | 3829/14940 [00:21&lt;01:03, 174.16patch/s]
+ 26%|██▌       | 3847/14940 [00:21&lt;01:03, 173.72patch/s]
+ 26%|██▌       | 3865/14940 [00:21&lt;01:03, 174.32patch/s]
+ 26%|██▌       | 3883/14940 [00:21&lt;01:03, 173.61patch/s]
+ 26%|██▌       | 3901/14940 [00:21&lt;01:03, 173.17patch/s]
+ 26%|██▌       | 3919/14940 [00:22&lt;01:04, 170.87patch/s]
+ 26%|██▋       | 3937/14940 [00:22&lt;01:04, 169.50patch/s]
+ 26%|██▋       | 3954/14940 [00:22&lt;01:04, 169.50patch/s]
+ 27%|██▋       | 3972/14940 [00:22&lt;01:04, 170.04patch/s]
+ 27%|██▋       | 3990/14940 [00:22&lt;01:03, 171.12patch/s]
+ 27%|██▋       | 4008/14940 [00:22&lt;01:03, 172.88patch/s]
+ 27%|██▋       | 4026/14940 [00:22&lt;01:02, 174.28patch/s]
+ 27%|██▋       | 4045/14940 [00:22&lt;01:01, 176.10patch/s]
+ 27%|██▋       | 4063/14940 [00:22&lt;01:01, 176.63patch/s]
+ 27%|██▋       | 4081/14940 [00:23&lt;01:01, 177.52patch/s]
+ 27%|██▋       | 4099/14940 [00:23&lt;01:01, 177.45patch/s]
+ 28%|██▊       | 4117/14940 [00:23&lt;01:01, 177.42patch/s]
+ 28%|██▊       | 4135/14940 [00:23&lt;01:00, 177.39patch/s]
+ 28%|██▊       | 4153/14940 [00:23&lt;01:01, 176.16patch/s]
+ 28%|██▊       | 4171/14940 [00:23&lt;01:01, 174.77patch/s]
+ 28%|██▊       | 4189/14940 [00:23&lt;01:01, 174.97patch/s]
+ 28%|██▊       | 4207/14940 [00:23&lt;01:01, 175.35patch/s]
+ 28%|██▊       | 4225/14940 [00:23&lt;01:00, 176.51patch/s]
+ 28%|██▊       | 4243/14940 [00:23&lt;01:00, 176.22patch/s]
+ 29%|██▊       | 4261/14940 [00:24&lt;01:00, 175.79patch/s]
+ 29%|██▊       | 4279/14940 [00:24&lt;01:01, 172.70patch/s]
+ 29%|██▉       | 4297/14940 [00:24&lt;01:01, 172.59patch/s]
+ 29%|██▉       | 4316/14940 [00:24&lt;01:00, 175.32patch/s]
+ 29%|██▉       | 4334/14940 [00:24&lt;01:01, 173.54patch/s]
+ 29%|██▉       | 4352/14940 [00:24&lt;01:01, 172.27patch/s]
+ 29%|██▉       | 4370/14940 [00:24&lt;01:01, 171.64patch/s]
+ 29%|██▉       | 4388/14940 [00:24&lt;01:01, 172.67patch/s]
+ 29%|██▉       | 4407/14940 [00:24&lt;00:59, 175.69patch/s]
+ 30%|██▉       | 4425/14940 [00:24&lt;00:59, 176.90patch/s]
+ 30%|██▉       | 4443/14940 [00:25&lt;00:59, 177.52patch/s]
+ 30%|██▉       | 4461/14940 [00:25&lt;00:58, 178.00patch/s]
+ 30%|██▉       | 4479/14940 [00:25&lt;00:58, 178.25patch/s]
+ 30%|███       | 4497/14940 [00:25&lt;00:58, 178.47patch/s]
+ 30%|███       | 4516/14940 [00:25&lt;00:58, 179.36patch/s]
+ 30%|███       | 4534/14940 [00:25&lt;00:58, 178.35patch/s]
+ 30%|███       | 4552/14940 [00:25&lt;00:59, 174.95patch/s]
+ 31%|███       | 4570/14940 [00:25&lt;00:59, 173.61patch/s]
+ 31%|███       | 4588/14940 [00:25&lt;00:59, 174.78patch/s]
+ 31%|███       | 4606/14940 [00:26&lt;00:58, 175.26patch/s]
+ 31%|███       | 4624/14940 [00:26&lt;00:58, 175.62patch/s]
+ 31%|███       | 4642/14940 [00:26&lt;00:58, 176.38patch/s]
+ 31%|███       | 4660/14940 [00:26&lt;00:58, 176.88patch/s]
+ 31%|███▏      | 4678/14940 [00:26&lt;00:57, 177.25patch/s]
+ 31%|███▏      | 4696/14940 [00:26&lt;00:58, 175.85patch/s]
+ 32%|███▏      | 4714/14940 [00:26&lt;00:58, 174.00patch/s]
+ 32%|███▏      | 4732/14940 [00:26&lt;00:59, 172.22patch/s]
+ 32%|███▏      | 4750/14940 [00:26&lt;00:59, 172.65patch/s]
+ 32%|███▏      | 4768/14940 [00:26&lt;00:58, 174.56patch/s]
+ 32%|███▏      | 4787/14940 [00:27&lt;00:57, 176.31patch/s]
+ 32%|███▏      | 4806/14940 [00:27&lt;00:57, 177.34patch/s]
+ 32%|███▏      | 4824/14940 [00:27&lt;00:56, 177.58patch/s]
+ 32%|███▏      | 4842/14940 [00:27&lt;00:57, 175.64patch/s]
+ 33%|███▎      | 4860/14940 [00:27&lt;00:58, 173.68patch/s]
+ 33%|███▎      | 4879/14940 [00:27&lt;00:56, 177.34patch/s]
+ 33%|███▎      | 4898/14940 [00:27&lt;00:55, 179.47patch/s]
+ 33%|███▎      | 4917/14940 [00:27&lt;00:55, 180.14patch/s]
+ 33%|███▎      | 4936/14940 [00:27&lt;00:55, 179.24patch/s]
+ 33%|███▎      | 4954/14940 [00:27&lt;00:55, 178.57patch/s]
+ 33%|███▎      | 4972/14940 [00:28&lt;00:55, 178.53patch/s]
+ 33%|███▎      | 4990/14940 [00:28&lt;00:55, 178.09patch/s]
+ 34%|███▎      | 5008/14940 [00:28&lt;00:55, 178.29patch/s]
+ 34%|███▎      | 5027/14940 [00:28&lt;00:55, 179.02patch/s]
+ 34%|███▍      | 5046/14940 [00:28&lt;00:55, 179.60patch/s]
+ 34%|███▍      | 5065/14940 [00:28&lt;00:54, 180.55patch/s]
+ 34%|███▍      | 5084/14940 [00:28&lt;00:54, 181.11patch/s]
+ 34%|███▍      | 5103/14940 [00:28&lt;00:54, 181.04patch/s]
+ 34%|███▍      | 5122/14940 [00:28&lt;00:55, 177.95patch/s]
+ 34%|███▍      | 5140/14940 [00:29&lt;00:55, 177.89patch/s]
+ 35%|███▍      | 5159/14940 [00:29&lt;00:54, 180.18patch/s]
+ 35%|███▍      | 5178/14940 [00:29&lt;00:55, 177.14patch/s]
+ 35%|███▍      | 5196/14940 [00:29&lt;00:55, 176.02patch/s]
+ 35%|███▍      | 5214/14940 [00:29&lt;00:55, 176.82patch/s]
+ 35%|███▌      | 5232/14940 [00:29&lt;00:54, 177.19patch/s]
+ 35%|███▌      | 5250/14940 [00:29&lt;00:54, 177.77patch/s]
+ 35%|███▌      | 5268/14940 [00:29&lt;00:54, 177.80patch/s]
+ 35%|███▌      | 5287/14940 [00:29&lt;00:53, 178.83patch/s]
+ 36%|███▌      | 5306/14940 [00:29&lt;00:53, 179.75patch/s]
+ 36%|███▌      | 5324/14940 [00:30&lt;00:54, 177.89patch/s]
+ 36%|███▌      | 5342/14940 [00:30&lt;00:54, 176.65patch/s]
+ 36%|███▌      | 5361/14940 [00:30&lt;00:53, 178.31patch/s]
+ 36%|███▌      | 5380/14940 [00:30&lt;00:53, 180.02patch/s]
+ 36%|███▌      | 5399/14940 [00:30&lt;00:52, 181.63patch/s]
+ 36%|███▋      | 5418/14940 [00:30&lt;00:52, 180.63patch/s]
+ 36%|███▋      | 5437/14940 [00:30&lt;00:52, 180.08patch/s]
+ 37%|███▋      | 5456/14940 [00:30&lt;00:52, 180.62patch/s]
+ 37%|███▋      | 5475/14940 [00:30&lt;00:52, 179.65patch/s]
+ 37%|███▋      | 5493/14940 [00:30&lt;00:52, 179.14patch/s]
+ 37%|███▋      | 5511/14940 [00:31&lt;00:53, 177.71patch/s]
+ 37%|███▋      | 5530/14940 [00:31&lt;00:52, 178.45patch/s]
+ 37%|███▋      | 5549/14940 [00:31&lt;00:52, 180.06patch/s]
+ 37%|███▋      | 5568/14940 [00:31&lt;00:52, 179.05patch/s]
+ 37%|███▋      | 5586/14940 [00:31&lt;00:52, 179.29patch/s]
+ 38%|███▊      | 5605/14940 [00:31&lt;00:51, 180.36patch/s]
+ 38%|███▊      | 5624/14940 [00:31&lt;00:51, 181.14patch/s]
+ 38%|███▊      | 5643/14940 [00:31&lt;00:51, 181.16patch/s]
+ 38%|███▊      | 5662/14940 [00:31&lt;00:51, 178.95patch/s]
+ 38%|███▊      | 5680/14940 [00:32&lt;00:52, 175.70patch/s]
+ 38%|███▊      | 5698/14940 [00:32&lt;00:53, 173.70patch/s]
+ 38%|███▊      | 5717/14940 [00:32&lt;00:52, 175.91patch/s]
+ 38%|███▊      | 5736/14940 [00:32&lt;00:51, 177.98patch/s]
+ 39%|███▊      | 5755/14940 [00:32&lt;00:51, 179.85patch/s]
+ 39%|███▊      | 5774/14940 [00:32&lt;00:50, 180.80patch/s]
+ 39%|███▉      | 5793/14940 [00:32&lt;00:50, 181.12patch/s]
+ 39%|███▉      | 5812/14940 [00:32&lt;00:50, 179.88patch/s]
+ 39%|███▉      | 5831/14940 [00:32&lt;00:50, 180.17patch/s]
+ 39%|███▉      | 5850/14940 [00:32&lt;00:50, 180.97patch/s]
+ 39%|███▉      | 5869/14940 [00:33&lt;00:49, 181.48patch/s]
+ 39%|███▉      | 5888/14940 [00:33&lt;00:50, 180.98patch/s]
+ 40%|███▉      | 5907/14940 [00:33&lt;00:50, 179.57patch/s]
+ 40%|███▉      | 5925/14940 [00:33&lt;00:50, 179.01patch/s]
+ 40%|███▉      | 5943/14940 [00:33&lt;00:50, 178.95patch/s]
+ 40%|███▉      | 5961/14940 [00:33&lt;00:50, 178.78patch/s]
+ 40%|████      | 5979/14940 [00:33&lt;00:50, 178.00patch/s]
+ 40%|████      | 5997/14940 [00:33&lt;00:50, 177.80patch/s]
+ 40%|████      | 6015/14940 [00:33&lt;00:50, 177.66patch/s]
+ 40%|████      | 6033/14940 [00:34&lt;00:50, 177.12patch/s]
+ 41%|████      | 6051/14940 [00:34&lt;00:50, 177.64patch/s]
+ 41%|████      | 6070/14940 [00:34&lt;00:49, 178.82patch/s]
+ 41%|████      | 6089/14940 [00:34&lt;00:49, 179.94patch/s]
+ 41%|████      | 6108/14940 [00:34&lt;00:48, 180.29patch/s]
+ 41%|████      | 6127/14940 [00:34&lt;00:48, 181.15patch/s]
+ 41%|████      | 6146/14940 [00:34&lt;00:48, 182.64patch/s]
+ 41%|████▏     | 6165/14940 [00:34&lt;00:48, 182.01patch/s]
+ 41%|████▏     | 6184/14940 [00:34&lt;00:48, 181.30patch/s]
+ 42%|████▏     | 6203/14940 [00:34&lt;00:48, 181.56patch/s]
+ 42%|████▏     | 6222/14940 [00:35&lt;00:48, 180.22patch/s]
+ 42%|████▏     | 6241/14940 [00:35&lt;00:48, 178.89patch/s]
+ 42%|████▏     | 6260/14940 [00:35&lt;00:48, 179.38patch/s]
+ 42%|████▏     | 6278/14940 [00:35&lt;00:48, 179.34patch/s]
+ 42%|████▏     | 6296/14940 [00:35&lt;00:48, 177.53patch/s]
+ 42%|████▏     | 6314/14940 [00:35&lt;00:48, 177.79patch/s]
+ 42%|████▏     | 6333/14940 [00:35&lt;00:48, 178.82patch/s]
+ 43%|████▎     | 6351/14940 [00:35&lt;00:48, 178.91patch/s]
+ 43%|████▎     | 6369/14940 [00:35&lt;00:48, 178.51patch/s]
+ 43%|████▎     | 6388/14940 [00:35&lt;00:47, 179.67patch/s]
+ 43%|████▎     | 6407/14940 [00:36&lt;00:47, 181.19patch/s]
+ 43%|████▎     | 6426/14940 [00:36&lt;00:47, 180.89patch/s]
+ 43%|████▎     | 6445/14940 [00:36&lt;00:47, 179.44patch/s]
+ 43%|████▎     | 6464/14940 [00:36&lt;00:46, 180.37patch/s]
+ 43%|████▎     | 6483/14940 [00:36&lt;00:46, 181.58patch/s]
+ 44%|████▎     | 6502/14940 [00:36&lt;00:46, 182.69patch/s]
+ 44%|████▎     | 6521/14940 [00:36&lt;00:46, 182.92patch/s]
+ 44%|████▍     | 6540/14940 [00:36&lt;00:46, 182.32patch/s]
+ 44%|████▍     | 6559/14940 [00:36&lt;00:46, 180.91patch/s]
+ 44%|████▍     | 6578/14940 [00:37&lt;00:46, 180.93patch/s]
+ 44%|████▍     | 6597/14940 [00:37&lt;00:45, 182.00patch/s]
+ 44%|████▍     | 6616/14940 [00:37&lt;00:46, 180.12patch/s]
+ 44%|████▍     | 6635/14940 [00:37&lt;00:46, 178.58patch/s]
+ 45%|████▍     | 6653/14940 [00:37&lt;00:46, 177.52patch/s]
+ 45%|████▍     | 6671/14940 [00:37&lt;00:46, 177.08patch/s]
+ 45%|████▍     | 6689/14940 [00:37&lt;00:46, 177.36patch/s]
+ 45%|████▍     | 6708/14940 [00:37&lt;00:46, 178.24patch/s]
+ 45%|████▌     | 6727/14940 [00:37&lt;00:45, 179.25patch/s]
+ 45%|████▌     | 6746/14940 [00:37&lt;00:45, 180.49patch/s]
+ 45%|████▌     | 6765/14940 [00:38&lt;00:45, 181.08patch/s]
+ 45%|████▌     | 6784/14940 [00:38&lt;00:45, 181.22patch/s]
+ 46%|████▌     | 6803/14940 [00:38&lt;00:44, 180.93patch/s]
+ 46%|████▌     | 6822/14940 [00:38&lt;00:44, 181.45patch/s]
+ 46%|████▌     | 6841/14940 [00:38&lt;00:44, 182.20patch/s]
+ 46%|████▌     | 6860/14940 [00:38&lt;00:44, 182.37patch/s]
+ 46%|████▌     | 6879/14940 [00:38&lt;00:44, 182.36patch/s]
+ 46%|████▌     | 6898/14940 [00:38&lt;00:44, 182.17patch/s]
+ 46%|████▋     | 6917/14940 [00:38&lt;00:44, 182.12patch/s]
+ 46%|████▋     | 6936/14940 [00:39&lt;00:43, 182.71patch/s]
+ 47%|████▋     | 6955/14940 [00:39&lt;00:43, 183.16patch/s]
+ 47%|████▋     | 6974/14940 [00:39&lt;00:43, 181.53patch/s]
+ 47%|████▋     | 6993/14940 [00:39&lt;00:43, 180.67patch/s]
+ 47%|████▋     | 7012/14940 [00:39&lt;00:43, 181.92patch/s]
+ 47%|████▋     | 7031/14940 [00:39&lt;00:43, 181.28patch/s]
+ 47%|████▋     | 7050/14940 [00:39&lt;00:43, 180.44patch/s]
+ 47%|████▋     | 7069/14940 [00:39&lt;00:43, 180.07patch/s]
+ 47%|████▋     | 7088/14940 [00:39&lt;00:43, 180.25patch/s]
+ 48%|████▊     | 7107/14940 [00:39&lt;00:43, 181.31patch/s]
+ 48%|████▊     | 7126/14940 [00:40&lt;00:42, 182.38patch/s]
+ 48%|████▊     | 7145/14940 [00:40&lt;00:42, 183.35patch/s]
+ 48%|████▊     | 7164/14940 [00:40&lt;00:42, 183.85patch/s]
+ 48%|████▊     | 7183/14940 [00:40&lt;00:42, 183.52patch/s]
+ 48%|████▊     | 7202/14940 [00:40&lt;00:42, 183.48patch/s]
+ 48%|████▊     | 7221/14940 [00:40&lt;00:42, 182.41patch/s]
+ 48%|████▊     | 7240/14940 [00:40&lt;00:42, 182.21patch/s]
+ 49%|████▊     | 7259/14940 [00:40&lt;00:41, 182.91patch/s]
+ 49%|████▊     | 7278/14940 [00:40&lt;00:41, 182.50patch/s]
+ 49%|████▉     | 7297/14940 [00:41&lt;00:41, 182.36patch/s]
+ 49%|████▉     | 7316/14940 [00:41&lt;00:41, 181.84patch/s]
+ 49%|████▉     | 7335/14940 [00:41&lt;00:41, 182.28patch/s]
+ 49%|████▉     | 7354/14940 [00:41&lt;00:41, 182.97patch/s]
+ 49%|████▉     | 7373/14940 [00:41&lt;00:41, 181.67patch/s]
+ 49%|████▉     | 7392/14940 [00:41&lt;00:41, 180.95patch/s]
+ 50%|████▉     | 7411/14940 [00:41&lt;00:41, 180.75patch/s]
+ 50%|████▉     | 7430/14940 [00:41&lt;00:41, 179.72patch/s]
+ 50%|████▉     | 7449/14940 [00:41&lt;00:41, 180.22patch/s]
+ 50%|████▉     | 7468/14940 [00:41&lt;00:41, 181.83patch/s]
+ 50%|█████     | 7487/14940 [00:42&lt;00:40, 181.78patch/s]
+ 50%|█████     | 7506/14940 [00:42&lt;00:40, 182.34patch/s]
+ 50%|█████     | 7525/14940 [00:42&lt;00:40, 182.93patch/s]
+ 50%|█████     | 7544/14940 [00:42&lt;00:40, 182.62patch/s]
+ 51%|█████     | 7563/14940 [00:42&lt;00:40, 181.74patch/s]
+ 51%|█████     | 7582/14940 [00:42&lt;00:40, 180.95patch/s]
+ 51%|█████     | 7601/14940 [00:42&lt;00:40, 180.72patch/s]
+ 51%|█████     | 7620/14940 [00:42&lt;00:40, 181.17patch/s]
+ 51%|█████     | 7639/14940 [00:42&lt;00:40, 182.14patch/s]
+ 51%|█████▏    | 7658/14940 [00:42&lt;00:39, 183.27patch/s]
+ 51%|█████▏    | 7677/14940 [00:43&lt;00:39, 184.23patch/s]
+ 52%|█████▏    | 7696/14940 [00:43&lt;00:39, 182.79patch/s]
+ 52%|█████▏    | 7715/14940 [00:43&lt;00:39, 180.97patch/s]
+ 52%|█████▏    | 7734/14940 [00:43&lt;00:40, 179.96patch/s]
+ 52%|█████▏    | 7753/14940 [00:43&lt;00:39, 179.86patch/s]
+ 52%|█████▏    | 7772/14940 [00:43&lt;00:39, 180.81patch/s]
+ 52%|█████▏    | 7791/14940 [00:43&lt;00:39, 180.16patch/s]
+ 52%|█████▏    | 7810/14940 [00:43&lt;00:39, 179.95patch/s]
+ 52%|█████▏    | 7829/14940 [00:43&lt;00:39, 180.58patch/s]
+ 53%|█████▎    | 7848/14940 [00:44&lt;00:39, 179.57patch/s]
+ 53%|█████▎    | 7866/14940 [00:44&lt;00:39, 179.22patch/s]
+ 53%|█████▎    | 7884/14940 [00:44&lt;00:39, 178.97patch/s]
+ 53%|█████▎    | 7903/14940 [00:44&lt;00:39, 180.32patch/s]
+ 53%|█████▎    | 7922/14940 [00:44&lt;00:38, 181.51patch/s]
+ 53%|█████▎    | 7941/14940 [00:44&lt;00:38, 181.22patch/s]
+ 53%|█████▎    | 7960/14940 [00:44&lt;00:38, 180.31patch/s]
+ 53%|█████▎    | 7979/14940 [00:44&lt;00:38, 179.35patch/s]
+ 54%|█████▎    | 7997/14940 [00:44&lt;00:38, 179.03patch/s]
+ 54%|█████▎    | 8015/14940 [00:44&lt;00:38, 179.16patch/s]
+ 54%|█████▍    | 8034/14940 [00:45&lt;00:38, 181.33patch/s]
+ 54%|█████▍    | 8053/14940 [00:45&lt;00:37, 181.89patch/s]
+ 54%|█████▍    | 8072/14940 [00:45&lt;00:37, 181.54patch/s]
+ 54%|█████▍    | 8091/14940 [00:45&lt;00:38, 178.34patch/s]
+ 54%|█████▍    | 8109/14940 [00:45&lt;00:38, 177.36patch/s]
+ 54%|█████▍    | 8127/14940 [00:45&lt;00:38, 177.77patch/s]
+ 55%|█████▍    | 8146/14940 [00:45&lt;00:37, 179.75patch/s]
+ 55%|█████▍    | 8165/14940 [00:45&lt;00:37, 180.55patch/s]
+ 55%|█████▍    | 8184/14940 [00:45&lt;00:37, 179.19patch/s]
+ 55%|█████▍    | 8202/14940 [00:46&lt;00:38, 177.18patch/s]
+ 55%|█████▌    | 8220/14940 [00:46&lt;00:38, 176.01patch/s]
+ 55%|█████▌    | 8238/14940 [00:46&lt;00:38, 175.86patch/s]
+ 55%|█████▌    | 8256/14940 [00:46&lt;00:37, 175.97patch/s]
+ 55%|█████▌    | 8274/14940 [00:46&lt;00:37, 175.69patch/s]
+ 56%|█████▌    | 8293/14940 [00:46&lt;00:37, 177.63patch/s]
+ 56%|█████▌    | 8312/14940 [00:46&lt;00:36, 179.32patch/s]
+ 56%|█████▌    | 8331/14940 [00:46&lt;00:36, 180.80patch/s]
+ 56%|█████▌    | 8350/14940 [00:46&lt;00:36, 181.76patch/s]
+ 56%|█████▌    | 8369/14940 [00:46&lt;00:35, 182.78patch/s]
+ 56%|█████▌    | 8388/14940 [00:47&lt;00:35, 183.68patch/s]
+ 56%|█████▋    | 8407/14940 [00:47&lt;00:35, 183.93patch/s]
+ 56%|█████▋    | 8426/14940 [00:47&lt;00:35, 183.37patch/s]
+ 57%|█████▋    | 8445/14940 [00:47&lt;00:35, 181.00patch/s]
+ 57%|█████▋    | 8464/14940 [00:47&lt;00:36, 179.64patch/s]
+ 57%|█████▋    | 8483/14940 [00:47&lt;00:35, 180.21patch/s]
+ 57%|█████▋    | 8502/14940 [00:47&lt;00:35, 180.37patch/s]
+ 57%|█████▋    | 8521/14940 [00:47&lt;00:35, 180.81patch/s]
+ 57%|█████▋    | 8540/14940 [00:47&lt;00:35, 179.95patch/s]
+ 57%|█████▋    | 8558/14940 [00:47&lt;00:35, 179.18patch/s]
+ 57%|█████▋    | 8577/14940 [00:48&lt;00:35, 179.37patch/s]
+ 58%|█████▊    | 8595/14940 [00:48&lt;00:35, 177.22patch/s]
+ 58%|█████▊    | 8613/14940 [00:48&lt;00:35, 175.76patch/s]
+ 58%|█████▊    | 8631/14940 [00:48&lt;00:35, 176.18patch/s]
+ 58%|█████▊    | 8649/14940 [00:48&lt;00:35, 176.50patch/s]
+ 58%|█████▊    | 8668/14940 [00:48&lt;00:35, 177.93patch/s]
+ 58%|█████▊    | 8687/14940 [00:48&lt;00:34, 179.37patch/s]
+ 58%|█████▊    | 8706/14940 [00:48&lt;00:34, 180.29patch/s]
+ 58%|█████▊    | 8725/14940 [00:48&lt;00:34, 179.35patch/s]
+ 59%|█████▊    | 8743/14940 [00:49&lt;00:34, 178.05patch/s]
+ 59%|█████▊    | 8761/14940 [00:49&lt;00:34, 177.62patch/s]
+ 59%|█████▉    | 8779/14940 [00:49&lt;00:34, 177.71patch/s]
+ 59%|█████▉    | 8797/14940 [00:49&lt;00:34, 177.95patch/s]
+ 59%|█████▉    | 8815/14940 [00:49&lt;00:34, 178.31patch/s]
+ 59%|█████▉    | 8834/14940 [00:49&lt;00:34, 179.59patch/s]
+ 59%|█████▉    | 8853/14940 [00:49&lt;00:33, 180.99patch/s]
+ 59%|█████▉    | 8872/14940 [00:49&lt;00:33, 181.74patch/s]
+ 60%|█████▉    | 8891/14940 [00:49&lt;00:33, 179.77patch/s]
+ 60%|█████▉    | 8909/14940 [00:49&lt;00:33, 177.50patch/s]
+ 60%|█████▉    | 8927/14940 [00:50&lt;00:34, 176.81patch/s]
+ 60%|█████▉    | 8945/14940 [00:50&lt;00:33, 177.11patch/s]
+ 60%|██████    | 8964/14940 [00:50&lt;00:33, 179.55patch/s]
+ 60%|██████    | 8983/14940 [00:50&lt;00:32, 180.72patch/s]
+ 60%|██████    | 9002/14940 [00:50&lt;00:32, 181.36patch/s]
+ 60%|██████    | 9021/14940 [00:50&lt;00:32, 181.26patch/s]
+ 61%|██████    | 9040/14940 [00:50&lt;00:32, 181.71patch/s]
+ 61%|██████    | 9059/14940 [00:50&lt;00:32, 182.98patch/s]
+ 61%|██████    | 9078/14940 [00:50&lt;00:32, 180.48patch/s]
+ 61%|██████    | 9097/14940 [00:51&lt;00:32, 179.81patch/s]
+ 61%|██████    | 9116/14940 [00:51&lt;00:32, 180.14patch/s]
+ 61%|██████    | 9135/14940 [00:51&lt;00:32, 181.07patch/s]
+ 61%|██████▏   | 9154/14940 [00:51&lt;00:31, 180.98patch/s]
+ 61%|██████▏   | 9173/14940 [00:51&lt;00:32, 177.05patch/s]
+ 62%|██████▏   | 9191/14940 [00:51&lt;00:32, 176.08patch/s]
+ 62%|██████▏   | 9209/14940 [00:51&lt;00:32, 176.11patch/s]
+ 62%|██████▏   | 9227/14940 [00:51&lt;00:32, 177.03patch/s]
+ 62%|██████▏   | 9246/14940 [00:51&lt;00:31, 178.39patch/s]
+ 62%|██████▏   | 9264/14940 [00:51&lt;00:31, 178.47patch/s]
+ 62%|██████▏   | 9282/14940 [00:52&lt;00:31, 178.40patch/s]
+ 62%|██████▏   | 9300/14940 [00:52&lt;00:31, 178.47patch/s]
+ 62%|██████▏   | 9318/14940 [00:52&lt;00:31, 175.93patch/s]
+ 62%|██████▏   | 9336/14940 [00:52&lt;00:31, 175.83patch/s]
+ 63%|██████▎   | 9355/14940 [00:52&lt;00:31, 178.36patch/s]
+ 63%|██████▎   | 9373/14940 [00:52&lt;00:31, 178.30patch/s]
+ 63%|██████▎   | 9391/14940 [00:52&lt;00:31, 178.05patch/s]
+ 63%|██████▎   | 9409/14940 [00:52&lt;00:31, 177.95patch/s]
+ 63%|██████▎   | 9428/14940 [00:52&lt;00:30, 178.96patch/s]
+ 63%|██████▎   | 9447/14940 [00:52&lt;00:30, 180.85patch/s]
+ 63%|██████▎   | 9466/14940 [00:53&lt;00:30, 180.33patch/s]
+ 63%|██████▎   | 9485/14940 [00:53&lt;00:30, 178.24patch/s]
+ 64%|██████▎   | 9503/14940 [00:53&lt;00:31, 173.70patch/s]
+ 64%|██████▎   | 9521/14940 [00:53&lt;00:31, 173.44patch/s]
+ 64%|██████▍   | 9540/14940 [00:53&lt;00:30, 176.07patch/s]
+ 64%|██████▍   | 9558/14940 [00:53&lt;00:30, 174.33patch/s]
+ 64%|██████▍   | 9576/14940 [00:53&lt;00:30, 174.16patch/s]
+ 64%|██████▍   | 9594/14940 [00:53&lt;00:30, 175.20patch/s]
+ 64%|██████▍   | 9612/14940 [00:53&lt;00:30, 175.79patch/s]
+ 64%|██████▍   | 9630/14940 [00:54&lt;00:30, 176.91patch/s]
+ 65%|██████▍   | 9649/14940 [00:54&lt;00:29, 178.20patch/s]
+ 65%|██████▍   | 9667/14940 [00:54&lt;00:29, 178.52patch/s]
+ 65%|██████▍   | 9685/14940 [00:54&lt;00:29, 177.71patch/s]
+ 65%|██████▍   | 9703/14940 [00:54&lt;00:29, 174.82patch/s]
+ 65%|██████▌   | 9721/14940 [00:54&lt;00:30, 172.06patch/s]
+ 65%|██████▌   | 9739/14940 [00:54&lt;00:30, 170.86patch/s]
+ 65%|██████▌   | 9757/14940 [00:54&lt;00:30, 171.24patch/s]
+ 65%|██████▌   | 9776/14940 [00:54&lt;00:29, 174.40patch/s]
+ 66%|██████▌   | 9794/14940 [00:54&lt;00:29, 175.86patch/s]
+ 66%|██████▌   | 9812/14940 [00:55&lt;00:29, 176.55patch/s]
+ 66%|██████▌   | 9830/14940 [00:55&lt;00:28, 176.57patch/s]
+ 66%|██████▌   | 9848/14940 [00:55&lt;00:28, 176.80patch/s]
+ 66%|██████▌   | 9867/14940 [00:55&lt;00:28, 178.33patch/s]
+ 66%|██████▌   | 9886/14940 [00:55&lt;00:28, 180.03patch/s]
+ 66%|██████▋   | 9905/14940 [00:55&lt;00:27, 181.38patch/s]
+ 66%|██████▋   | 9924/14940 [00:55&lt;00:27, 182.51patch/s]
+ 67%|██████▋   | 9943/14940 [00:55&lt;00:27, 178.84patch/s]
+ 67%|██████▋   | 9961/14940 [00:55&lt;00:28, 175.15patch/s]
+ 67%|██████▋   | 9979/14940 [00:55&lt;00:28, 175.88patch/s]
+ 67%|██████▋   | 9997/14940 [00:56&lt;00:27, 176.58patch/s]
+ 67%|██████▋   | 10015/14940 [00:56&lt;00:27, 177.17patch/s]
+ 67%|██████▋   | 10033/14940 [00:56&lt;00:27, 177.85patch/s]
+ 67%|██████▋   | 10051/14940 [00:56&lt;00:27, 177.53patch/s]
+ 67%|██████▋   | 10069/14940 [00:56&lt;00:27, 177.54patch/s]
+ 68%|██████▊   | 10087/14940 [00:56&lt;00:27, 175.26patch/s]
+ 68%|██████▊   | 10105/14940 [00:56&lt;00:28, 172.54patch/s]
+ 68%|██████▊   | 10123/14940 [00:56&lt;00:28, 169.35patch/s]
+ 68%|██████▊   | 10140/14940 [00:56&lt;00:28, 167.83patch/s]
+ 68%|██████▊   | 10158/14940 [00:57&lt;00:28, 170.59patch/s]
+ 68%|██████▊   | 10177/14940 [00:57&lt;00:27, 173.53patch/s]
+ 68%|██████▊   | 10196/14940 [00:57&lt;00:26, 176.29patch/s]
+ 68%|██████▊   | 10214/14940 [00:57&lt;00:26, 176.77patch/s]
+ 68%|██████▊   | 10232/14940 [00:57&lt;00:26, 176.79patch/s]
+ 69%|██████▊   | 10250/14940 [00:57&lt;00:27, 173.20patch/s]
+ 69%|██████▊   | 10268/14940 [00:57&lt;00:27, 170.34patch/s]
+ 69%|██████▉   | 10286/14940 [00:57&lt;00:27, 168.82patch/s]
+ 69%|██████▉   | 10303/14940 [00:57&lt;00:27, 168.57patch/s]
+ 69%|██████▉   | 10321/14940 [00:57&lt;00:27, 169.02patch/s]
+ 69%|██████▉   | 10338/14940 [00:58&lt;00:27, 168.66patch/s]
+ 69%|██████▉   | 10356/14940 [00:58&lt;00:27, 169.77patch/s]
+ 69%|██████▉   | 10374/14940 [00:58&lt;00:26, 172.21patch/s]
+ 70%|██████▉   | 10392/14940 [00:58&lt;00:26, 173.53patch/s]
+ 70%|██████▉   | 10410/14940 [00:58&lt;00:26, 173.68patch/s]
+ 70%|██████▉   | 10428/14940 [00:58&lt;00:25, 175.07patch/s]
+ 70%|██████▉   | 10446/14940 [00:58&lt;00:25, 176.40patch/s]
+ 70%|███████   | 10465/14940 [00:58&lt;00:25, 178.14patch/s]
+ 70%|███████   | 10483/14940 [00:58&lt;00:25, 175.39patch/s]
+ 70%|███████   | 10501/14940 [00:59&lt;00:25, 172.65patch/s]
+ 70%|███████   | 10519/14940 [00:59&lt;00:25, 171.42patch/s]
+ 71%|███████   | 10537/14940 [00:59&lt;00:25, 171.51patch/s]
+ 71%|███████   | 10556/14940 [00:59&lt;00:24, 176.70patch/s]
+ 71%|███████   | 10575/14940 [00:59&lt;00:24, 180.51patch/s]
+ 71%|███████   | 10594/14940 [00:59&lt;00:24, 180.93patch/s]
+ 71%|███████   | 10613/14940 [00:59&lt;00:23, 180.86patch/s]
+ 71%|███████   | 10632/14940 [00:59&lt;00:23, 181.94patch/s]
+ 71%|███████▏  | 10651/14940 [00:59&lt;00:23, 183.69patch/s]
+ 71%|███████▏  | 10670/14940 [00:59&lt;00:23, 182.71patch/s]
+ 72%|███████▏  | 10689/14940 [01:00&lt;00:23, 183.20patch/s]
+ 72%|███████▏  | 10709/14940 [01:00&lt;00:22, 185.72patch/s]
+ 72%|███████▏  | 10728/14940 [01:00&lt;00:23, 183.00patch/s]
+ 72%|███████▏  | 10747/14940 [01:00&lt;00:23, 180.74patch/s]
+ 72%|███████▏  | 10766/14940 [01:00&lt;00:23, 179.57patch/s]
+ 72%|███████▏  | 10784/14940 [01:00&lt;00:23, 178.96patch/s]
+ 72%|███████▏  | 10802/14940 [01:00&lt;00:23, 179.15patch/s]
+ 72%|███████▏  | 10821/14940 [01:00&lt;00:22, 181.51patch/s]
+ 73%|███████▎  | 10840/14940 [01:00&lt;00:22, 183.63patch/s]
+ 73%|███████▎  | 10860/14940 [01:00&lt;00:21, 186.21patch/s]
+ 73%|███████▎  | 10880/14940 [01:01&lt;00:21, 188.21patch/s]
+ 73%|███████▎  | 10900/14940 [01:01&lt;00:21, 189.67patch/s]
+ 73%|███████▎  | 10920/14940 [01:01&lt;00:21, 190.73patch/s]
+ 73%|███████▎  | 10940/14940 [01:01&lt;00:20, 191.39patch/s]
+ 73%|███████▎  | 10960/14940 [01:01&lt;00:20, 190.53patch/s]
+ 73%|███████▎  | 10980/14940 [01:01&lt;00:20, 191.13patch/s]
+ 74%|███████▎  | 11000/14940 [01:01&lt;00:20, 191.79patch/s]
+ 74%|███████▍  | 11020/14940 [01:01&lt;00:20, 189.61patch/s]
+ 74%|███████▍  | 11039/14940 [01:01&lt;00:20, 186.52patch/s]
+ 74%|███████▍  | 11058/14940 [01:02&lt;00:21, 183.51patch/s]
+ 74%|███████▍  | 11077/14940 [01:02&lt;00:21, 183.93patch/s]
+ 74%|███████▍  | 11097/14940 [01:02&lt;00:20, 187.41patch/s]
+ 74%|███████▍  | 11117/14940 [01:02&lt;00:20, 190.07patch/s]
+ 75%|███████▍  | 11137/14940 [01:02&lt;00:19, 191.17patch/s]
+ 75%|███████▍  | 11157/14940 [01:02&lt;00:20, 188.79patch/s]
+ 75%|███████▍  | 11176/14940 [01:02&lt;00:20, 188.18patch/s]
+ 75%|███████▍  | 11196/14940 [01:02&lt;00:19, 190.42patch/s]
+ 75%|███████▌  | 11217/14940 [01:02&lt;00:19, 193.69patch/s]
+ 75%|███████▌  | 11237/14940 [01:02&lt;00:19, 192.36patch/s]
+ 75%|███████▌  | 11257/14940 [01:03&lt;00:19, 191.75patch/s]
+ 75%|███████▌  | 11277/14940 [01:03&lt;00:19, 191.90patch/s]
+ 76%|███████▌  | 11297/14940 [01:03&lt;00:18, 191.75patch/s]
+ 76%|███████▌  | 11317/14940 [01:03&lt;00:18, 191.57patch/s]
+ 76%|███████▌  | 11337/14940 [01:03&lt;00:18, 191.25patch/s]
+ 76%|███████▌  | 11357/14940 [01:03&lt;00:18, 190.07patch/s]
+ 76%|███████▌  | 11377/14940 [01:03&lt;00:18, 189.54patch/s]
+ 76%|███████▋  | 11396/14940 [01:03&lt;00:18, 187.01patch/s]
+ 76%|███████▋  | 11416/14940 [01:03&lt;00:18, 188.26patch/s]
+ 77%|███████▋  | 11436/14940 [01:04&lt;00:18, 189.80patch/s]
+ 77%|███████▋  | 11456/14940 [01:04&lt;00:18, 191.38patch/s]
+ 77%|███████▋  | 11476/14940 [01:04&lt;00:18, 189.86patch/s]
+ 77%|███████▋  | 11495/14940 [01:04&lt;00:18, 188.26patch/s]
+ 77%|███████▋  | 11514/14940 [01:04&lt;00:18, 188.37patch/s]
+ 77%|███████▋  | 11533/14940 [01:04&lt;00:18, 185.54patch/s]
+ 77%|███████▋  | 11552/14940 [01:04&lt;00:18, 182.61patch/s]
+ 77%|███████▋  | 11571/14940 [01:04&lt;00:18, 183.37patch/s]
+ 78%|███████▊  | 11590/14940 [01:04&lt;00:18, 183.00patch/s]
+ 78%|███████▊  | 11609/14940 [01:04&lt;00:18, 182.61patch/s]
+ 78%|███████▊  | 11629/14940 [01:05&lt;00:17, 185.44patch/s]
+ 78%|███████▊  | 11649/14940 [01:05&lt;00:17, 188.04patch/s]
+ 78%|███████▊  | 11669/14940 [01:05&lt;00:17, 189.26patch/s]
+ 78%|███████▊  | 11689/14940 [01:05&lt;00:17, 190.33patch/s]
+ 78%|███████▊  | 11709/14940 [01:05&lt;00:17, 189.12patch/s]
+ 79%|███████▊  | 11728/14940 [01:05&lt;00:17, 185.15patch/s]
+ 79%|███████▊  | 11748/14940 [01:05&lt;00:17, 186.95patch/s]
+ 79%|███████▉  | 11768/14940 [01:05&lt;00:16, 188.32patch/s]
+ 79%|███████▉  | 11788/14940 [01:05&lt;00:16, 189.80patch/s]
+ 79%|███████▉  | 11808/14940 [01:05&lt;00:16, 190.90patch/s]
+ 79%|███████▉  | 11828/14940 [01:06&lt;00:16, 190.14patch/s]
+ 79%|███████▉  | 11848/14940 [01:06&lt;00:16, 189.54patch/s]
+ 79%|███████▉  | 11868/14940 [01:06&lt;00:16, 191.38patch/s]
+ 80%|███████▉  | 11888/14940 [01:06&lt;00:15, 192.32patch/s]
+ 80%|███████▉  | 11908/14940 [01:06&lt;00:15, 192.22patch/s]
+ 80%|███████▉  | 11928/14940 [01:06&lt;00:15, 189.28patch/s]
+ 80%|███████▉  | 11948/14940 [01:06&lt;00:15, 190.89patch/s]
+ 80%|████████  | 11969/14940 [01:06&lt;00:15, 193.63patch/s]
+ 80%|████████  | 11989/14940 [01:06&lt;00:15, 192.76patch/s]
+ 80%|████████  | 12009/14940 [01:07&lt;00:15, 193.19patch/s]
+ 81%|████████  | 12029/14940 [01:07&lt;00:15, 194.05patch/s]
+ 81%|████████  | 12049/14940 [01:07&lt;00:14, 193.65patch/s]
+ 81%|████████  | 12069/14940 [01:07&lt;00:14, 193.13patch/s]
+ 81%|████████  | 12089/14940 [01:07&lt;00:14, 193.28patch/s]
+ 81%|████████  | 12109/14940 [01:07&lt;00:14, 193.52patch/s]
+ 81%|████████  | 12129/14940 [01:07&lt;00:14, 192.06patch/s]
+ 81%|████████▏ | 12149/14940 [01:07&lt;00:14, 192.66patch/s]
+ 81%|████████▏ | 12169/14940 [01:07&lt;00:14, 189.73patch/s]
+ 82%|████████▏ | 12188/14940 [01:07&lt;00:14, 187.26patch/s]
+ 82%|████████▏ | 12207/14940 [01:08&lt;00:14, 187.44patch/s]
+ 82%|████████▏ | 12226/14940 [01:08&lt;00:14, 186.72patch/s]
+ 82%|████████▏ | 12245/14940 [01:08&lt;00:14, 184.24patch/s]
+ 82%|████████▏ | 12264/14940 [01:08&lt;00:14, 183.52patch/s]
+ 82%|████████▏ | 12283/14940 [01:08&lt;00:14, 180.74patch/s]
+ 82%|████████▏ | 12302/14940 [01:08&lt;00:14, 179.55patch/s]
+ 82%|████████▏ | 12322/14940 [01:08&lt;00:14, 183.49patch/s]
+ 83%|████████▎ | 12342/14940 [01:08&lt;00:13, 186.32patch/s]
+ 83%|████████▎ | 12361/14940 [01:08&lt;00:13, 187.27patch/s]
+ 83%|████████▎ | 12381/14940 [01:09&lt;00:13, 188.41patch/s]
+ 83%|████████▎ | 12401/14940 [01:09&lt;00:13, 189.57patch/s]
+ 83%|████████▎ | 12421/14940 [01:09&lt;00:13, 190.23patch/s]
+ 83%|████████▎ | 12441/14940 [01:09&lt;00:13, 188.70patch/s]
+ 83%|████████▎ | 12461/14940 [01:09&lt;00:13, 189.28patch/s]
+ 84%|████████▎ | 12481/14940 [01:09&lt;00:12, 190.92patch/s]
+ 84%|████████▎ | 12501/14940 [01:09&lt;00:12, 189.95patch/s]
+ 84%|████████▍ | 12521/14940 [01:09&lt;00:12, 191.14patch/s]
+ 84%|████████▍ | 12541/14940 [01:09&lt;00:12, 191.99patch/s]
+ 84%|████████▍ | 12561/14940 [01:09&lt;00:12, 190.83patch/s]
+ 84%|████████▍ | 12581/14940 [01:10&lt;00:12, 192.57patch/s]
+ 84%|████████▍ | 12602/14940 [01:10&lt;00:11, 196.28patch/s]
+ 84%|████████▍ | 12622/14940 [01:10&lt;00:11, 197.06patch/s]
+ 85%|████████▍ | 12643/14940 [01:10&lt;00:11, 198.55patch/s]
+ 85%|████████▍ | 12664/14940 [01:10&lt;00:11, 199.78patch/s]
+ 85%|████████▍ | 12684/14940 [01:10&lt;00:11, 199.63patch/s]
+ 85%|████████▌ | 12704/14940 [01:10&lt;00:11, 197.36patch/s]
+ 85%|████████▌ | 12724/14940 [01:10&lt;00:11, 196.39patch/s]
+ 85%|████████▌ | 12744/14940 [01:10&lt;00:11, 194.97patch/s]
+ 85%|████████▌ | 12764/14940 [01:10&lt;00:11, 193.88patch/s]
+ 86%|████████▌ | 12784/14940 [01:11&lt;00:11, 192.41patch/s]
+ 86%|████████▌ | 12804/14940 [01:11&lt;00:11, 193.35patch/s]
+ 86%|████████▌ | 12824/14940 [01:11&lt;00:11, 192.25patch/s]
+ 86%|████████▌ | 12844/14940 [01:11&lt;00:10, 192.39patch/s]
+ 86%|████████▌ | 12864/14940 [01:11&lt;00:10, 190.99patch/s]
+ 86%|████████▌ | 12884/14940 [01:11&lt;00:10, 191.44patch/s]
+ 86%|████████▋ | 12904/14940 [01:11&lt;00:10, 190.67patch/s]
+ 87%|████████▋ | 12924/14940 [01:11&lt;00:10, 191.81patch/s]
+ 87%|████████▋ | 12944/14940 [01:11&lt;00:10, 192.17patch/s]
+ 87%|████████▋ | 12964/14940 [01:12&lt;00:10, 192.37patch/s]
+ 87%|████████▋ | 12984/14940 [01:12&lt;00:10, 193.64patch/s]
+ 87%|████████▋ | 13004/14940 [01:12&lt;00:09, 194.83patch/s]
+ 87%|████████▋ | 13025/14940 [01:12&lt;00:09, 196.48patch/s]
+ 87%|████████▋ | 13046/14940 [01:12&lt;00:09, 198.68patch/s]
+ 87%|████████▋ | 13066/14940 [01:12&lt;00:09, 198.58patch/s]
+ 88%|████████▊ | 13086/14940 [01:12&lt;00:09, 198.69patch/s]
+ 88%|████████▊ | 13106/14940 [01:12&lt;00:09, 197.99patch/s]
+ 88%|████████▊ | 13126/14940 [01:12&lt;00:09, 197.86patch/s]
+ 88%|████████▊ | 13146/14940 [01:12&lt;00:09, 198.43patch/s]
+ 88%|████████▊ | 13166/14940 [01:13&lt;00:08, 198.87patch/s]
+ 88%|████████▊ | 13187/14940 [01:13&lt;00:08, 199.81patch/s]
+ 88%|████████▊ | 13207/14940 [01:13&lt;00:08, 198.63patch/s]
+ 89%|████████▊ | 13227/14940 [01:13&lt;00:08, 196.05patch/s]
+ 89%|████████▊ | 13247/14940 [01:13&lt;00:08, 193.42patch/s]
+ 89%|████████▉ | 13267/14940 [01:13&lt;00:08, 189.68patch/s]
+ 89%|████████▉ | 13286/14940 [01:13&lt;00:08, 186.96patch/s]
+ 89%|████████▉ | 13305/14940 [01:13&lt;00:08, 184.01patch/s]
+ 89%|████████▉ | 13325/14940 [01:13&lt;00:08, 186.97patch/s]
+ 89%|████████▉ | 13346/14940 [01:13&lt;00:08, 192.59patch/s]
+ 89%|████████▉ | 13366/14940 [01:14&lt;00:08, 194.15patch/s]
+ 90%|████████▉ | 13386/14940 [01:14&lt;00:07, 194.81patch/s]
+ 90%|████████▉ | 13406/14940 [01:14&lt;00:07, 193.78patch/s]
+ 90%|████████▉ | 13426/14940 [01:14&lt;00:07, 193.11patch/s]
+ 90%|█████████ | 13446/14940 [01:14&lt;00:07, 192.29patch/s]
+ 90%|█████████ | 13466/14940 [01:14&lt;00:07, 192.64patch/s]
+ 90%|█████████ | 13487/14940 [01:14&lt;00:07, 194.86patch/s]
+ 90%|█████████ | 13508/14940 [01:14&lt;00:07, 196.75patch/s]
+ 91%|█████████ | 13529/14940 [01:14&lt;00:07, 198.89patch/s]
+ 91%|█████████ | 13549/14940 [01:15&lt;00:07, 196.65patch/s]
+ 91%|█████████ | 13569/14940 [01:15&lt;00:07, 193.82patch/s]
+ 91%|█████████ | 13589/14940 [01:15&lt;00:07, 189.31patch/s]
+ 91%|█████████ | 13608/14940 [01:15&lt;00:07, 189.29patch/s]
+ 91%|█████████ | 13628/14940 [01:15&lt;00:06, 191.41patch/s]
+ 91%|█████████▏| 13649/14940 [01:15&lt;00:06, 194.59patch/s]
+ 91%|█████████▏| 13669/14940 [01:15&lt;00:06, 192.76patch/s]
+ 92%|█████████▏| 13689/14940 [01:15&lt;00:06, 190.65patch/s]
+ 92%|█████████▏| 13709/14940 [01:15&lt;00:06, 189.83patch/s]
+ 92%|█████████▏| 13728/14940 [01:15&lt;00:06, 189.87patch/s]
+ 92%|█████████▏| 13748/14940 [01:16&lt;00:06, 192.02patch/s]
+ 92%|█████████▏| 13768/14940 [01:16&lt;00:06, 194.02patch/s]
+ 92%|█████████▏| 13788/14940 [01:16&lt;00:05, 194.96patch/s]
+ 92%|█████████▏| 13808/14940 [01:16&lt;00:05, 196.17patch/s]
+ 93%|█████████▎| 13828/14940 [01:16&lt;00:05, 195.69patch/s]
+ 93%|█████████▎| 13848/14940 [01:16&lt;00:05, 193.84patch/s]
+ 93%|█████████▎| 13868/14940 [01:16&lt;00:05, 193.57patch/s]
+ 93%|█████████▎| 13888/14940 [01:16&lt;00:05, 189.67patch/s]
+ 93%|█████████▎| 13908/14940 [01:16&lt;00:05, 191.98patch/s]
+ 93%|█████████▎| 13928/14940 [01:17&lt;00:05, 193.17patch/s]
+ 93%|█████████▎| 13948/14940 [01:17&lt;00:05, 193.58patch/s]
+ 93%|█████████▎| 13968/14940 [01:17&lt;00:04, 195.43patch/s]
+ 94%|█████████▎| 13988/14940 [01:17&lt;00:04, 196.68patch/s]
+ 94%|█████████▍| 14009/14940 [01:17&lt;00:04, 199.04patch/s]
+ 94%|█████████▍| 14029/14940 [01:17&lt;00:04, 198.26patch/s]
+ 94%|█████████▍| 14049/14940 [01:17&lt;00:04, 198.62patch/s]
+ 94%|█████████▍| 14070/14940 [01:17&lt;00:04, 199.00patch/s]
+ 94%|█████████▍| 14090/14940 [01:17&lt;00:04, 197.80patch/s]
+ 94%|█████████▍| 14111/14940 [01:17&lt;00:04, 199.37patch/s]
+ 95%|█████████▍| 14132/14940 [01:18&lt;00:04, 200.20patch/s]
+ 95%|█████████▍| 14153/14940 [01:18&lt;00:03, 198.29patch/s]
+ 95%|█████████▍| 14173/14940 [01:18&lt;00:03, 196.39patch/s]
+ 95%|█████████▌| 14193/14940 [01:18&lt;00:03, 195.73patch/s]
+ 95%|█████████▌| 14214/14940 [01:18&lt;00:03, 198.19patch/s]
+ 95%|█████████▌| 14234/14940 [01:18&lt;00:03, 197.84patch/s]
+ 95%|█████████▌| 14254/14940 [01:18&lt;00:03, 196.73patch/s]
+ 96%|█████████▌| 14274/14940 [01:18&lt;00:03, 195.53patch/s]
+ 96%|█████████▌| 14294/14940 [01:18&lt;00:03, 194.40patch/s]
+ 96%|█████████▌| 14314/14940 [01:18&lt;00:03, 194.08patch/s]
+ 96%|█████████▌| 14335/14940 [01:19&lt;00:03, 197.42patch/s]
+ 96%|█████████▌| 14356/14940 [01:19&lt;00:02, 199.18patch/s]
+ 96%|█████████▌| 14377/14940 [01:19&lt;00:02, 200.35patch/s]
+ 96%|█████████▋| 14398/14940 [01:19&lt;00:02, 201.24patch/s]
+ 97%|█████████▋| 14419/14940 [01:19&lt;00:02, 202.16patch/s]
+ 97%|█████████▋| 14440/14940 [01:19&lt;00:02, 201.09patch/s]
+ 97%|█████████▋| 14461/14940 [01:19&lt;00:02, 200.20patch/s]
+ 97%|█████████▋| 14482/14940 [01:19&lt;00:02, 197.95patch/s]
+ 97%|█████████▋| 14502/14940 [01:19&lt;00:02, 197.27patch/s]
+ 97%|█████████▋| 14523/14940 [01:20&lt;00:02, 199.57patch/s]
+ 97%|█████████▋| 14543/14940 [01:20&lt;00:01, 199.32patch/s]
+ 97%|█████████▋| 14563/14940 [01:20&lt;00:01, 198.96patch/s]
+ 98%|█████████▊| 14583/14940 [01:20&lt;00:01, 198.94patch/s]
+ 98%|█████████▊| 14604/14940 [01:20&lt;00:01, 199.84patch/s]
+ 98%|█████████▊| 14624/14940 [01:20&lt;00:01, 199.76patch/s]
+ 98%|█████████▊| 14644/14940 [01:20&lt;00:01, 199.62patch/s]
+ 98%|█████████▊| 14665/14940 [01:20&lt;00:01, 199.88patch/s]
+ 98%|█████████▊| 14685/14940 [01:20&lt;00:01, 199.19patch/s]
+ 98%|█████████▊| 14705/14940 [01:20&lt;00:01, 198.26patch/s]
+ 99%|█████████▊| 14726/14940 [01:21&lt;00:01, 200.15patch/s]
+ 99%|█████████▊| 14747/14940 [01:21&lt;00:00, 199.59patch/s]
+ 99%|█████████▉| 14768/14940 [01:21&lt;00:00, 199.86patch/s]
+ 99%|█████████▉| 14789/14940 [01:21&lt;00:00, 200.78patch/s]
+ 99%|█████████▉| 14810/14940 [01:21&lt;00:00, 197.65patch/s]
+ 99%|█████████▉| 14830/14940 [01:21&lt;00:00, 196.90patch/s]
+ 99%|█████████▉| 14850/14940 [01:21&lt;00:00, 197.65patch/s]
+100%|█████████▉| 14870/14940 [01:21&lt;00:00, 195.96patch/s]
+100%|█████████▉| 14890/14940 [01:21&lt;00:00, 195.62patch/s]
+100%|█████████▉| 14911/14940 [01:21&lt;00:00, 197.63patch/s]
+100%|█████████▉| 14931/14940 [01:22&lt;00:00, 193.62patch/s]
+100%|██████████| 14940/14940 [01:22&lt;00:00, 181.94patch/s]
+
+&lt;mne.viz._brain._brain.Brain object at 0x7f8e1e117650&gt;
+</pre></div>
+</div>
+<p>Plot the RSA timecourse at the peak vertex</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.figure.html#matplotlib.pyplot.figure" title="matplotlib.pyplot.figure"><span class="n">plt</span><span class="o">.</span><span class="n">figure</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.plot.html#matplotlib.pyplot.plot" title="matplotlib.pyplot.plot"><span class="n">plt</span><span class="o">.</span><span class="n">plot</span></a><span class="p">(</span><a class="sphx-glr-backref-module-mne sphx-glr-backref-type-py-property reference external" href="https://mne.tools/stable/generated/mne.SourceEstimate.html#mne.SourceEstimate.times" title="mne.SourceEstimate.times"><span class="n">rsa_vals</span><span class="o">.</span><span class="n">times</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-mne sphx-glr-backref-type-py-property reference external" href="https://mne.tools/stable/generated/mne.SourceEstimate.html#mne.SourceEstimate.data" title="mne.SourceEstimate.data"><span class="n">rsa_vals</span><span class="o">.</span><span class="n">data</span></a><span class="p">[</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.int64" title="numpy.int64"><span class="n">peak_vertex</span></a><span class="p">]</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.xlabel.html#matplotlib.pyplot.xlabel" title="matplotlib.pyplot.xlabel"><span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Time (s)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.ylabel.html#matplotlib.pyplot.ylabel" title="matplotlib.pyplot.ylabel"><span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Kendall-Tau (alpha)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.title.html#matplotlib.pyplot.title" title="matplotlib.pyplot.title"><span class="n">plt</span><span class="o">.</span><span class="n">title</span></a><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">RSA values at vert </span><span class="si">{</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-attribute reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.int64" title="numpy.int64"><span class="n">peak_vertex</span></a><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_plot_surface_003.png" srcset="../../_images/sphx_glr_plot_surface_003.png" alt="RSA values at vert 80" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Text(0.5, 1.0, 'RSA values at vert 80')
+</pre></div>
+</div>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (1 minutes 28.838 seconds)</p>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-source-level-plot-surface-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/8c1de0da2b256fe18b8a435e8ee28571/plot_surface.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_surface.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/dad6339eb678faa62a9c81a97396ad0f/plot_surface.py"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">plot_surface.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download="" href="../../_downloads/98af300d2ddb4032eb858b3bbbeded9e/plot_surface.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">plot_surface.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="plot_rsa_roi.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Source-level RSA using ROI’s</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="plot_volume.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Source-level RSA using a searchlight on volumetric data</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2025, Marijn van Vliet, Aalto University.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
